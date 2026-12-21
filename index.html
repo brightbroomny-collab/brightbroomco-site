@@ -349,7 +349,7 @@ footer a{font-weight:600}
     e.preventDefault();
     const body=`Name: ${$('qname').value}\nPhone: ${$('qphone').value}\nEmail: ${$('qemail').value}\nTown: ${$('qtown').value}\nService: ${$('qsvc').value}\nHow often: ${$('qfreq').value}\n\n${$('qmsg').value}`;
     location.href='mailto:brightbroomny@gmail.com?subject='+encodeURIComponent('Quote request: '+$('qsvc').value)+'&body='+encodeURIComponent(body);
-    $('sent').textContent='Your email app should open with your request filled in. Press send there. If it does not open, email us at brightbroomny@gmail.com.';
+    $('sent').textContent='Your email app should open with your request filled in. Press send there. If it does not open, call or email us at the addresses on the left.';
   });
 }
 </script>
