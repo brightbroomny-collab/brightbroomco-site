@@ -420,8 +420,8 @@ footer a{font-weight:600}
   document.querySelectorAll('.ba').forEach(b=>{const r=b.querySelector('input'),t=b.querySelector('.top'),bar=b.querySelector('.bar');r.addEventListener('input',()=>{t.style.clipPath=`inset(0 ${100-r.value}% 0 0)`;bar.style.left=r.value+'%'})});
   $('qf').addEventListener('submit',e=>{
     e.preventDefault();
-    const body=`Name: ${$('qname').value}\nPhone: ${$('qphone').value}\nEmail: ${$('qemail').value}\nTown: ${$('qtown').value}\nService: ${$('qsvc').value}\nHow often: ${$('qfreq').value}\n\n${$('qmsg').value}`;
-    location.href='mailto:brightbroomny@gmail.com?subject='+encodeURIComponent('Quote request: '+$('qsvc').value)+'&body='+encodeURIComponent(body);
+    const body=`Name: ${$('qname').value}\nPhone: ${$('qphone').value}\nEmail: ${$('qemail').value}\nTown: ${$('qtown').value}\nService: ${$('qsvc').value}\nHow often: ${$('qfreq').value}\n\n${$('qmsg').value}\n\n(Sent from the brightbroomco.com quote form)`;
+    location.href='mailto:brightbroomny@gmail.com?subject='+encodeURIComponent('Website quote request: '+$('qname').value+' - '+($('qtown').value||'town not given'))+'&body='+encodeURIComponent(body);
     $('sent').textContent='Your email app should open with your request filled in. Press send there. If it does not open, call or email us at the addresses on the left.';
   });
 }
