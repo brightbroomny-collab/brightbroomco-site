@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bright Broom website</title>
+<meta name="claude:search" content="A one-page website for a home cleaning company, with services, starting prices, service areas, commercial cleaning, a quote request form, and privacy and text-message terms. Sage green, black and burnt orange look with team and job photos, customer reviews, before-and-after sliders and the company logo. A small business site or landing page.">
+<meta name="description" content="Bright Broom: home cleaning, deep cleans, window washing, carpet refresh, House Watch and office cleaning in Connecticut and Long Island, New York. Always our pleasure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sun:#7aa372;--bg:light-dark(#ffffff,#101310);--ink:light-dark(#141714,#eef2ec);--soft:light-dark(#f1f6ef,#1d221c);--mute:light-dark(#55575f,#b9b7ae);--coral:#c0661e;--char:#141714;--line:light-dark(#dfe7dc,#2e352d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:21px;line-height:1.2}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,84px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--char);background:var(--char);color:#fff;transition:transform .15s}.btn:hover{transform:translateY(-2px)}
+.btn.alt{background:transparent;color:var(--char)}
+.lead{font-size:18px;color:var(--mute);max-width:62ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:light-dark(rgba(255,255,255,.85),rgba(16,19,16,.85));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{font:700 21px Outfit,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}.logo img{width:44px;height:auto;background:#fff;border-radius:12px;padding:3px}
+nav .links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap;font-weight:500}
+nav .links a{text-decoration:none;padding:8px 0}
+nav .links a:hover{text-decoration:underline}
+@media(max-width:720px){nav .links{display:none}nav .call{background:var(--coral);border-color:var(--coral);margin-left:auto}}
+nav .call{background:var(--coral);border-color:var(--coral);min-height:40px;padding:0 16px;font-size:15px}
+</style>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="img/logo.png" alt="Bright Broom Cleaning logo">Bright Broom</a>
+    <div class="links"><a href="#services">Services</a><a href="#work">Our work</a><a href="#reviews">Reviews</a><a href="#prices">Prices</a><a href="#areas">Where we clean</a><a href="#commercial">Offices</a><a href="#quote">Get a quote</a></div>
+    <a class="btn call" href="tel:+18602727632">Call (860) 272-7632</a>
+  </div>
+</nav>
+
+<style>
+.hero{background:radial-gradient(120% 90% at 85% 10%,#9cc195 0%,#7aa372 45%,#5f8a58 100%);color:var(--char)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero p{font-size:19px;max-width:46ch;margin:0 0 26px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn.alt{border-color:var(--char)}
+.hero ul{display:flex;gap:10px 22px;flex-wrap:wrap;list-style:none;padding:0;margin:26px 0 0;font-weight:600;font-size:15px}
+.hero li::before{content:"✓ ";color:#fff}
+.shot{position:relative;margin:0;justify-self:center;width:min(100%,560px)}.shot>img:first-child{width:100%;height:auto;display:block;border-radius:28px;box-shadow:0 30px 60px -20px rgba(20,23,20,.55)}.shot .badge{position:absolute;left:-22px;top:-22px;width:104px;height:auto;background:#fff;border-radius:50%;padding:14px;box-shadow:0 16px 40px -12px rgba(20,23,20,.5)}.shot figcaption{position:absolute;bottom:14px;left:14px;white-space:nowrap;background:rgba(20,23,20,.75);color:#fff;font-size:13px;font-weight:600;border-radius:999px;padding:6px 12px}@media(max-width:820px){.shot .badge{left:-8px;top:-14px;width:80px}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1>A brighter, cleaner home, every visit.</h1>
+      <p>Bright Broom cleans homes and offices across Connecticut and Long Island, New York. Same trusted crew, a clear checklist, and your visits and photos right in your own client page. Always our pleasure.</p>
+      <div class="ctas"><a class="btn" href="#quote">Get a free quote</a><a class="btn alt" href="#services">See our services</a></div>
+      <ul><li>Our own pro equipment</li><li>Photos after every clean</li><li>Simple monthly billing</li></ul>
+    </div>
+    <figure class="shot"><img src="img/crew.jpg" alt="Two Bright Broom team members in branded shirts, holding cleaning supplies" width="1000" height="998"></figure>
+  </div>
+</header>
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:28px}
+.svc article{background:var(--soft);border:1px solid var(--line);border-radius:24px;padding:26px;transition:transform .2s}.svc article:hover{transform:translateY(-4px)}
+.svc p{margin:0;color:var(--mute)}
+.svc .tag{display:inline-block;font-size:13px;font-weight:600;background:var(--sun);color:#fff;border-radius:999px;padding:2px 10px;margin-bottom:10px}
+</style>
+<section class="band" id="services">
+  <div class="wrap">
+    <h2>Everything your home needs, one team</h2>
+    <p class="lead">Regular cleaning year-round, seasonal deep work when you want it, and help when you're away.</p>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<style>
+#prices{background:var(--char);color:#f3f1ea}
+#prices .lead{color:#c9c6bb}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin:28px 0}
+.tiers div{background:#1c211b;border:1px solid #2e352d;border-radius:24px;padding:26px}
+.tiers .big{font:800 clamp(44px,5.5vw,64px) Outfit,sans-serif;color:#9cc195;line-height:1}
+.tiers small{display:block;color:#c9c6bb;margin-top:6px;font-size:14px}
+.extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 32px;list-style:none;padding:0;margin:0}
+.extras li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #3a3b42;padding:10px 0}
+.extras b{color:#e08a3e;white-space:nowrap}
+.note{font-size:14px;color:#c9c6bb;margin-top:18px}
+</style>
+<section class="band" id="prices">
+  <div class="wrap">
+    <h2>Clear prices, set by your home's size</h2>
+    <p class="lead">Standard cleans are priced by your kitchens and bathrooms, and each tier covers up to 3 bedrooms. Prices below start January 1, 2027.</p>
+    <div class="tiers">
+      <div><span class="big">$145</span><small>Standard clean in Connecticut, starting price</small></div>
+      <div><span class="big">$150</span><small>Standard clean on Long Island, NY, starting price</small></div>
+      <div><span class="big">$7.50</span><small>Per window pane, washed inside and out</small></div>
+    </div>
+    <ul class="extras" id="extras"></ul>
+    <p class="note">Deep cleans, spring cleans, windows and carpet refresh can be spread over 6, 9 or 12 monthly payments. Bundle two and save 5%, all three and save 10%. Your exact price comes with your free quote.</p>
+  </div>
+</section>
+
+<style>
+.work{margin-top:28px}.bas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}.bas figure{margin:0}.bas figcaption{font-weight:600;margin-top:10px}
+.ba{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:900/1008;user-select:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ba .top{clip-path:inset(0 50% 0 0)}.ba{touch-action:pan-y}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .bar{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;pointer-events:none;box-shadow:0 0 12px rgba(0,0,0,.4)}
+.ba .bar::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:#141714;display:grid;place-items:center;font-size:20px}
+.ba .lb{position:absolute;bottom:14px;font-size:13px;font-weight:700;background:rgba(20,23,20,.75);color:#fff;border-radius:999px;padding:5px 12px;pointer-events:none}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-top:14px}
+.gal figure{margin:0;position:relative}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px;display:block}
+.gal figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.9);color:#141714;font-size:13px;font-weight:600;border-radius:999px;padding:4px 10px}
+@media(max-width:820px){.work{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>Real homes, real results</h2>
+    <p class="lead">Every photo here is from an actual Bright Broom clean. Drag each slider to see the difference.</p>
+    <div class="work">
+      <div class="bas" id="bas"></div>
+    </div>
+    <h3 style="margin-top:40px">More finished work</h3>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<style>
+#team .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.tpics{display:grid;gap:14px}
+.tpics img{width:100%;height:auto;border-radius:24px;display:block}.tpics img:first-child{grid-column:1/-1}
+.facts{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.facts li{padding-left:28px;position:relative}
+.facts li::before{content:"✓";position:absolute;left:0;color:var(--sun);font-weight:800}
+@media(max-width:820px){#team .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="team">
+  <div class="wrap">
+    <div class="tpics">
+      <img src="img/crew-2.jpg" alt="A Bright Broom team member">
+    </div>
+    <div>
+      <h2>Meet the people in your home</h2>
+      <p class="lead">You'll see the same friendly faces, in Bright Broom shirts, with our own professional supplies. We take pride in the details because it's our name on the work.</p>
+      <ul class="facts"><li>The same crew visit after visit</li><li>Our own equipment and supplies, nothing borrowed from you</li><li>Owner-run: you can always reach the person in charge</li></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+#reviews{background:var(--soft)}
+.rhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+.score{display:flex;align-items:center;gap:14px}
+.score b{font:800 clamp(48px,6vw,64px) Outfit,sans-serif;line-height:1}
+.stars{color:#e0a100;font-size:22px;letter-spacing:2px}
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:28px}
+.revs blockquote{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.revs p{margin:0}
+.revs cite{font-style:normal;font-weight:600;color:var(--mute);font-size:15px;margin-top:auto}
+</style>
+<section class="band" id="reviews">
+  <div class="wrap">
+    <div class="rhead">
+      <div><h2>What our customers say</h2><p class="lead" style="margin:0">Real reviews from our Google listing.</p></div>
+      <div class="score"><b>5.0</b><div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><a href="https://maps.app.goo.gl/Q4Avt4rxSgRRv3vq7">19 Google reviews</a></div></div>
+    </div>
+    <div class="revs" id="revs"></div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-top:28px;counter-reset:s}
+.steps div{border-top:4px solid var(--char);padding-top:14px}
+:root[data-theme=dark] .steps div{border-color:#9cc195}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .steps div{border-color:#9cc195}}
+.steps div::before{counter-increment:s;content:"Step " counter(s);font-weight:600;color:var(--coral);display:block;margin-bottom:4px}
+.steps p{margin:0;color:var(--mute)}
+</style>
+<section class="band">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div><h3>Ask for a quote</h3><p>Tell us about your home and what you need. We get back to you within 24 hours.</p></div>
+      <div><h3>Pick your schedule</h3><p>Weekly, every two weeks or monthly. You sign your service agreement right in your client page.</p></div>
+      <div><h3>We clean</h3><p>The same crew, our own equipment and a set checklist, so every visit meets the same standard.</p></div>
+      <div><h3>See it on your page</h3><p>Your visit and photos show up on your client page within a couple of hours. Billing is one simple monthly charge.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#areas{background:var(--soft)}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin-top:24px}
+.areas div{background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:12px 0 0}
+.chips li{background:var(--sun);color:#fff;border-radius:999px;padding:4px 12px;font-weight:600;font-size:15px}
+</style>
+<section class="band" id="areas">
+  <div class="wrap">
+    <h2>Where we clean</h2>
+    <p class="lead">Don't see your town? Ask anyway. We're growing across Connecticut.</p>
+    <div class="areas">
+      <div><h3>Connecticut</h3><p>Greater Hartford and the towns around it.</p><ul class="chips" id="ct"></ul></div>
+      <div><h3>New York</h3><p>Homes across Long Island.</p><ul class="chips"><li>Long Island</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#commercial .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.offer{background:linear-gradient(135deg,#c0661e,#7a3a0e);color:#fff;border-radius:28px;padding:32px;box-shadow:0 30px 60px -24px rgba(122,58,14,.6)}
+.offer .big{font:800 clamp(48px,6vw,72px) Outfit,sans-serif;line-height:1}
+@media(max-width:820px){#commercial .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="commercial">
+  <div class="wrap">
+    <div>
+      <h2>Office cleaning for Connecticut businesses</h2>
+      <p class="lead">Offices, dental and medical practices, and small-to-mid workplaces in Plainville, New Britain, Farmington, Avon, Hartford, West Hartford, East Hampton and nearby. Evening or early-morning visits, a set checklist and one point of contact.</p>
+      <a class="btn" href="#quote">Book a walkthrough</a>
+    </div>
+    <div class="offer">
+      <span class="big">10% less</span>
+      <p style="margin:.6em 0 0;font-size:18px">than what you pay now for the same scope, confirmed after a free walkthrough.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+#quote{background:var(--char);color:#f3f1ea}
+#quote .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px}
+#quote .lead{color:#c9c6bb}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+label.full{grid-column:1/-1}
+input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:2px solid #3a3b42;background:#26272d;color:#f3f1ea;min-height:48px}
+input:focus,select:focus,textarea:focus,.btn:focus-visible{outline:3px solid #9cc195;outline-offset:2px}
+form .btn{background:var(--coral);color:#fff;border-color:var(--coral);justify-self:start;cursor:pointer;font:600 16px Inter,sans-serif}
+.contact p{margin:0 0 10px}.contact a{color:#9cc195}
+#sent{grid-column:1/-1;margin:0;color:#9cc195}
+@media(max-width:820px){#quote .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="quote">
+  <div class="wrap">
+    <div class="contact">
+      <h2>Get your free quote</h2>
+      <p class="lead">Fill this in and it opens an email to us with your details. We reply within 24 hours.</p>
+      <p>Call: <a href="tel:+18602727632">(860) 272-7632</a></p>
+      <p>Email: <a href="mailto:brightbroomny@gmail.com">brightbroomny@gmail.com</a></p>
+    </div>
+    <form id="qf">
+      <label>Your name<input id="qname" required autocomplete="name"></label>
+      <label>Phone<input id="qphone" type="tel" autocomplete="tel"></label>
+      <label>Email<input id="qemail" type="email" autocomplete="email"></label>
+      <label>Town<input id="qtown" autocomplete="address-level2"></label>
+      <label>Service<select id="qsvc"><option>Regular home cleaning</option><option>Deep or spring clean</option><option>Window washing</option><option>Carpet refresh</option><option>House Watch</option><option>Office cleaning</option><option>Something else</option></select></label>
+      <label>How often<select id="qfreq"><option>Every two weeks</option><option>Weekly</option><option>Monthly</option><option>One time</option></select></label>
+      <label class="full">Bedrooms, bathrooms and anything we should know<textarea id="qmsg" rows="4"></textarea></label>
+      <button class="btn" type="submit">Send my request</button>
+      <p id="sent" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<style>
+.legal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px}
+.legal section{font-size:15px;color:var(--mute)}
+.legal h2{font-size:28px;color:var(--ink)}
+.legal h3{font-size:17px;color:var(--ink);margin-top:1em}
+.legal p{margin:0 0 .7em}
+</style>
+<div class="band" style="border-top:2px solid var(--line)">
+  <div class="wrap legal">
+    <section id="privacy">
+      <h2>Privacy policy</h2>
+      <p>Last updated December 21, 2026.</p>
+      <h3>What we collect</h3>
+      <p>Your name, address, phone number, email, details about your home and your service history, and payment details handled by our payment processor. We collect only what we need to quote, schedule, clean and bill.</p>
+      <h3>How we use it</h3>
+      <p>To schedule and carry out your cleanings, send visit updates and photos to your client page, bill you, answer your questions and, if you agree, tell you about offers.</p>
+      <h3>Who we share it with</h3>
+      <p>Only the service providers that help us run Bright Broom, such as our payment, scheduling, email and text-message providers, and only to do that work. We never sell or rent your personal information. Text-message opt-in data and consent are never shared with third parties for their marketing.</p>
+      <h3>Your choices</h3>
+      <p>Ask us any time to see, correct or delete your information by calling (860) 272-7632 or emailing brightbroomny@gmail.com.</p>
+    </section>
+    <section id="sms-terms">
+      <h2>Text message terms</h2>
+      <p>By giving us your mobile number and agreeing to texts, you agree to receive text messages from Bright Broom about your service: appointment reminders and changes, weather alerts, visit updates and replies to your questions. Marketing texts are sent only if you separately agree to them.</p>
+      <p>How often you hear from us varies with your schedule, usually a few messages a month. Message and data rates may apply.</p>
+      <p>Reply STOP at any time to stop texts. Reply HELP for help, or call (860) 272-7632. Agreeing to texts is not a condition of buying any service.</p>
+      <p>Carriers are not liable for delayed or undelivered messages. See our privacy policy above for how we handle your information.</p>
+      <h2 style="margin-top:1em">Service terms</h2>
+      <p>Your service agreement, signed in your client page, sets your schedule, price and billing. We'll always tell you before any change to your price.</p>
+    </section>
+  </div>
+</div>
+
+<style>
+footer{background:var(--char);color:#eef2ec}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+footer p{margin:0}
+footer a{font-weight:600}
+</style>
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <p><b>Bright Broom</b>. Always our pleasure. Connecticut and Long Island, NY.</p>
+    <p><a href="tel:+18602727632">(860) 272-7632</a> · <a href="#privacy">Privacy</a> · <a href="#sms-terms">Text terms</a> · © <span id="yr">2026</span></p>
+  </div>
+</footer>
+
+<script>
+{
+  const svc=[
+    ["Year-round","Regular home cleaning","Weekly, every two weeks or monthly visits on a set checklist: kitchens, bathrooms, floors, dusting and the details that make it feel finished."],
+    ["Seasonal","Deep clean and spring clean","Top-to-bottom work for when the house needs a reset: baseboards, inside cabinets, behind and under, and the corners regular visits don't reach."],
+    ["Seasonal","Window washing","Priced per pane, inside and out, with exterior sills and frames detailed alongside. Interior wipe-only is available too."],
+    ["Add-on","Carpet refresh and wall washing","Brighten carpets and walls room by room, priced by how many rooms you choose."],
+    ["Away from home","House Watch","We check on your home while you're away and can collect and send your mail. You only pay the shipping."],
+    ["Add-on","Extras when you need them","Inside the fridge, inside the oven, trim detailing and home organization, added to any visit."]
+  ];
+  document.getElementById('svc').innerHTML=svc.map(([t,h,p])=>`<article><span class="tag">${t}</span><h3>${h}</h3><p>${p}</p></article>`).join('');
+  const ex=[["Interior window wipe","$2.75 / pane"],["Extra room past 3, standard clean","Ask for a quote"],["Inside fridge or oven","Ask for a quote"],["Home organization","By quote"]];
+  document.getElementById('extras').innerHTML=ex.map(([a,b])=>`<li><span>${a}</span><b>${b}</b></li>`).join('');
+  const ct=["Hartford","West Hartford","New Britain","Plainville","Farmington","Avon","East Hampton"];
+  document.getElementById('ct').innerHTML=ct.map(t=>`<li>${t}</li>`).join('');
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  const $=i=>document.getElementById(i);
+  const revs=[
+    ["Consult over the phone with Chad was great and I was convinced to give this company a try. Justin and Chad came over and did a fantastic job!! My favorite part was not having to clear counters or floors as they did it for me.","Omaira B."],
+    ["From start to finish, their team was professional, punctual, and incredibly thorough. They paid attention to every detail and left the space spotless. It's rare to find a company that takes such pride in their work.","Cathy E."],
+    ["My home was messy and disorganized, but the team did an incredible job cleaning and organizing everything. They worked quickly, were very responsive, and their attention to detail really impressed me.","Amos S."],
+    ["Bright broom cleaning team is very reliable, professional, and always responsive to any requests. They do a fantastic job with my regular cleaning schedule.","Yana"],
+    ["The team arrived on time, came fully prepared, and got straight to work without wasting any time. … The quality of the cleaning really stood out.","Long Beach, NY customer"]
+  ];
+  document.getElementById('revs').innerHTML=revs.map(([t,n])=>`<blockquote><div class="stars" aria-label="5 stars">★★★★★</div><p>"${t}"</p><cite>${n}, Google review</cite></blockquote>`).join('');
+  const gal=[["kitchen","Kitchen and floors"],["shower","Shower, glass and tile"],["tub","Tub and surround"],["living-room","Living room floors"]];
+  document.getElementById('gal').innerHTML=gal.map(([f,c])=>`<figure><img src="img/${f}.jpg" alt="${c} after a Bright Broom clean" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+  const bas=[["bedroom","Bedroom reset"],["tub","Bathtub"],["toilet","Toilet, hinges and base"],["drain","Tub drain"]];
+  document.getElementById('bas').innerHTML=bas.map(([f,c])=>`<figure><div class="ba"><img src="img/${f}-after.jpg" alt="${c} after cleaning" width="900" height="1008" loading="lazy"><img class="top" src="img/${f}-before.jpg" alt="${c} before cleaning" width="900" height="1008" loading="lazy"><span class="lb" style="left:14px">Before</span><span class="lb" style="right:14px">After</span><div class="bar"></div><input type="range" min="0" max="100" value="50" aria-label="Compare ${c} before and after"></div><figcaption>${c}</figcaption></figure>`).join('');
+  document.querySelectorAll('.ba').forEach(b=>{const r=b.querySelector('input'),t=b.querySelector('.top'),bar=b.querySelector('.bar');r.addEventListener('input',()=>{t.style.clipPath=`inset(0 ${100-r.value}% 0 0)`;bar.style.left=r.value+'%'})});
+  $('qf').addEventListener('submit',e=>{
+    e.preventDefault();
+    const body=`Name: ${$('qname').value}\nPhone: ${$('qphone').value}\nEmail: ${$('qemail').value}\nTown: ${$('qtown').value}\nService: ${$('qsvc').value}\nHow often: ${$('qfreq').value}\n\n${$('qmsg').value}`;
+    location.href='mailto:brightbroomny@gmail.com?subject='+encodeURIComponent('Quote request: '+$('qsvc').value)+'&body='+encodeURIComponent(body);
+    $('sent').textContent='Your email app should open with your request filled in. Press send there. If it does not open, call or email us at the addresses on the left.';
+  });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
