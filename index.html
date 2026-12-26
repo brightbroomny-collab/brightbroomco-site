@@ -10,7 +10,8 @@
 <meta name="theme-color" content="#184f25">
 <link rel="icon" href="img/logo.png">
 <link rel="preload" href="fonts/gelasio-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=7">
+<link rel="stylesheet" href="site.css?v=8">
+<script src="season.js?v=8"></script>
 </head>
 <body>
 <script>{const m={"#services": "services.html", "#work": "work.html", "#app": "app.html", "#reviews": "reviews.html", "#prices": "prices.html", "#commercial": "offices.html", "#quote": "quote.html", "#areas": "areas.html", "#team": "crew.html", "#top": "index.html", "#privacy": "privacy.html", "#terms": "privacy.html#terms"},go=m[location.hash];if(go&&go!=="index.html")location.replace(go)}</script>
@@ -23,19 +24,21 @@
 </nav>
 <main class="home" id="top">
   <div class="wrap">
-    <div>
+    <div class="txt">
       <h1>A brighter, cleaner home, <em>every visit.</em></h1>
       <p class="say">House and office cleaning across Connecticut and Long Island. Same trusted crew, our own equipment, photos after every clean.</p>
       <p class="pick">Pick a window, or come right to the front door.</p>
     </div>
-    <div><div class="house"><picture><source media="(max-width:620px)" srcset="img/house-p.webp" width="900" height="2299"><img src="img/house-d.webp" alt="A cream house with green shutters and a wooden front door. Photos of real Bright Broom jobs show in the windows." width="1280" height="1729" fetchpriority="high"></picture>
+    <div><div class="house"><img class="yard" id="yard" alt="" width="2400" height="1014"><img id="hs" alt="A cream house with green shutters, a white picket fence and a stone path to the front door. Photos of real Bright Broom jobs show in the windows." width="1280" height="1858" fetchpriority="high">
+<script>{const s=self.BB_SEASON||'summer',f={newyear:'winter',winter:'winter',valentine:'winter',christmas:'winter',stpatrick:'spring',easter:'spring',spring:'spring',summer:'summer',july4:'summer'}[s]||'fall',m=matchMedia('(max-width:620px)'),h=document.getElementById('hs'),y=document.getElementById('yard'),w=document.querySelector('.home');w.dataset.s=s;w.dataset.f=f;
+const set=()=>{const p=m.matches;h.width=p?1000:1280;h.height=p?2849:1858;h.src='img/house/'+s+(p?'-p':'-d')+'.webp';if(!p&&!y.src)y.src='img/house/yard-'+f+'.webp'};set();m.addEventListener('change',set)}</script>
+<noscript><img src="img/house/summer-d.webp" alt=""></noscript>
 <a class="win" id="h-services" href="services.html"><span class="push">Our services</span></a><a class="win" id="h-prices" href="prices.html"><span class="push">Our prices</span></a><a class="win" id="h-work" href="work.html"><span class="push">Before &amp; after</span></a><a class="win" id="h-crew" href="crew.html"><span class="push">Meet the crew</span></a><a class="win" id="h-reviews" href="reviews.html"><span class="shade"><b>5.0</b><i aria-hidden="true">★★★★★</i></span><span class="push">Our reviews</span></a><a class="win" id="h-app" href="app.html"><span class="shade v" aria-hidden="true"><b>9:00 AM</b><i>✓ Confirmed</i></span><span class="push">Your own app</span></a>
 <a class="side" id="h-offices" href="offices.html"><span class="push">Office cleaning</span></a>
 <a class="side" id="h-areas" href="areas.html"><span class="push">Where we clean</span></a>
 <a class="door" id="h-quote" href="quote.html" aria-label="Get a free quote"><span class="push">Get a free quote</span></a>
 </div></div>
   </div>
-  <div class="lawn"></div>
 </main>
 <footer class="band" style="padding-block:28px">
   <div class="wrap"><ul class="all"><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="work.html">Our work</a></li><li><a href="crew.html">Our crew</a></li><li><a href="app.html">Our app</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="prices.html">Prices</a></li><li><a href="areas.html">Areas</a></li><li><a href="offices.html">Offices</a></li><li><a href="quote.html">Get a quote</a></li></ul>
@@ -43,6 +46,6 @@
     <p><a href="tel:+18602727632">(860) 272-7632</a> · <a href="https://www.instagram.com/brightbroomco/" target="_blank" rel="noopener">Instagram @brightbroomco</a> · <a href="privacy.html">Privacy</a> · <a href="privacy.html#terms">Terms</a> · © <span id="yr">2026</span></p>
   </div>
 </footer>
-<script src="site.js?v=7"></script>
+<script src="site.js?v=8"></script>
 </body>
 </html>
