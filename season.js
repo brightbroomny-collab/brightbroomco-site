@@ -88,7 +88,7 @@
   document.head.appendChild(css);
   const mount = () => {
     const host = document.querySelector('body > nav'); if (!host || document.querySelector('.bb-season')) return;
-    const b = document.createElement('div'); b.className = 'bb-season bb-' + name; b.setAttribute('role', 'note');
+    const b = document.createElement('div'); b.className = 'bb-season bb-on-' + name; b.setAttribute('role', 'note');
     const deco = band.map((k, i) => svg(k, i % 2 ? c2 : '#fff')).join('');
     b.innerHTML = `<span class="bb-row">${deco}</span><span>${greet}</span><span class="bb-row">${band.slice().reverse().map((k, i) => svg(k, i % 2 ? '#fff' : c2)).join('')}</span>`;
     host.insertAdjacentElement('afterend', b);
@@ -118,7 +118,7 @@
 .bb-lights i::before{content:"";position:absolute;left:2px;top:-4px;width:5px;height:5px;background:#2c3a2c;border-radius:1px}
 ${LC.map((c, i) => `.bb-lights i:nth-child(4n+${(i + 1) % 4}){color:${c}}`).join('')}
 @media(prefers-reduced-motion:no-preference){.bb-lights i{animation:bbtw 1.6s ease-in-out infinite}.bb-lights i:nth-child(3n){animation-delay:.5s}.bb-lights i:nth-child(3n+1){animation-delay:1s}@keyframes bbtw{50%{opacity:.35;box-shadow:none}}}
-.bb-christmas{position:relative;padding-top:44px}
+.bb-on-christmas{position:relative;padding-top:44px}
 .bb-sleigh{position:absolute;left:0;top:4px;height:40px;width:200px;transform:translateX(-260px);pointer-events:none}
 @media(prefers-reduced-motion:no-preference){.bb-sleigh{animation:bbfly 11s linear 1.2s forwards}@keyframes bbfly{0%{transform:translate(-260px,6px)}25%{transform:translate(25vw,-4px)}50%{transform:translate(50vw,5px)}75%{transform:translate(75vw,-4px)}100%{transform:translate(110vw,2px)}}}
 @media(prefers-reduced-motion:reduce){.bb-sleigh{display:none}}
@@ -163,7 +163,7 @@ ${LC.map((c, i) => `.bb-lights i:nth-child(4n+${(i + 1) % 4}){color:${c}}`).join
     const SHAPE = pick(['polygon(0 0,100% 0,50% 100%)', 'polygon(50% 0,100% 50%,50% 100%,0 50%)', 'circle(50% at 50% 50%)'], 1);
     const FLY = pick(['rocket', 'broom', 'balloons'], 0), HAT = pick(['cone', 'top', 'crown'], 1);
     const st = document.createElement('style');
-    st.textContent = `.bb-newyear{position:relative;padding-top:44px}
+    st.textContent = `.bb-on-newyear{position:relative;padding-top:44px}
 .bb-pen{position:relative;height:24px;margin-top:-6px;display:flex;justify-content:space-around;overflow:hidden;pointer-events:none;background:linear-gradient(${c1},${c1}) top/100% 5px no-repeat}
 .bb-pen i{position:relative;top:6px;width:13px;height:15px;background:currentColor;clip-path:${SHAPE};flex:none}
 ${PAL.map((c, i) => `.bb-pen i:nth-child(4n+${(i + 1) % 4}){color:${c}}`).join('')}
