@@ -55,18 +55,18 @@
   };
   // [name, test, greeting, band colours, band shapes, falling shapes]
   const THEMES = [
-    ['newyear', () => md >= 1226 || md <= 102, 'Happy New Year from Bright Broom!', ['#16261a', '#f5c842'], ['firework', 'star', 'balloon'], ['confetti', 'star']],
-    ['christmas', () => md >= 1201 && md <= 1225, 'Merry Christmas & happy holidays from Bright Broom!', ['#184f25', '#c62f2f'], ['tree', 'ball', 'star', 'snow'], ['snow']],
-    ['valentine', () => md >= 207 && md <= 214, 'Happy Valentine\'s Day from Bright Broom!', ['#184f25', '#f7b3c4'], ['heart'], ['heart']],
-    ['stpatrick', () => md >= 311 && md <= 317, 'Happy St. Patrick\'s Day!', ['#184f25', '#f5c842'], ['clover'], ['clover']],
-    ['easter', () => near(easter, 7, 1), 'Happy Easter from Bright Broom!', ['#184f25', '#ffe9a8'], ['egg', 'flower'], ['egg']],
-    ['july4', () => md >= 628 && md <= 705, 'Happy 4th of July!', ['#16261a', '#ff8a80'], ['star', 'firework'], ['star']],
+    ['newyear', () => md >= 1226 || md <= 102, 'Happy New Year from Bright Broom!', ['#a0561c', '#f5c842'], ['firework', 'star', 'balloon'], ['confetti', 'star']],
+    ['christmas', () => md >= 1201 && md <= 1225, 'Merry Christmas & happy holidays from Bright Broom!', ['#2b7540', '#c62f2f'], ['tree', 'ball', 'star', 'snow'], ['snow']],
+    ['valentine', () => md >= 207 && md <= 214, 'Happy Valentine\'s Day from Bright Broom!', ['#2b7540', '#f7b3c4'], ['heart'], ['heart']],
+    ['stpatrick', () => md >= 311 && md <= 317, 'Happy St. Patrick\'s Day!', ['#2b7540', '#f5c842'], ['clover'], ['clover']],
+    ['easter', () => near(easter, 7, 1), 'Happy Easter from Bright Broom!', ['#2b7540', '#ffe9a8'], ['egg', 'flower'], ['egg']],
+    ['july4', () => md >= 628 && md <= 705, 'Happy 4th of July!', ['#16261a', '#ffb0a9'], ['star', 'firework'], ['star']],
     ['halloween', () => md >= 1015 && md <= 1031, 'Happy Halloween from Bright Broom!', ['#16261a', '#f59e42'], ['pumpkin', 'bat'], ['bat', 'leaf']],
     ['thanksgiving', () => near(thanks, 6, 1), 'Happy Thanksgiving from Bright Broom!', ['#7d4413', '#f5c842'], ['turkey', 'leaf'], ['leaf']],
-    ['spring', () => md >= 318 && md <= 531, 'Happy spring! Fresh start, fresh home.', ['#184f25', '#f7c6d9'], ['flower'], null],
-    ['summer', () => md >= 601 && md <= 831, 'Happy summer from Bright Broom!', ['#184f25', '#ffd84d'], ['sun'], null],
+    ['spring', () => md >= 318 && md <= 531, 'Happy spring! Fresh start, fresh home.', ['#2b7540', '#f7c6d9'], ['flower'], null],
+    ['summer', () => md >= 601 && md <= 831, 'Happy summer from Bright Broom!', ['#2b7540', '#ffd84d'], ['sun'], null],
     ['fall', () => md >= 901 && md <= 1130, 'Happy fall from Bright Broom!', ['#7d4413', '#ffc46b'], ['leaf'], null],
-    ['winter', () => md >= 103 && md <= 317, 'Stay warm out there!', ['#184f25', '#d8ecff'], ['snow'], null]
+    ['winter', () => md >= 103 && md <= 317, 'Stay warm out there!', ['#2b7540', '#d8ecff'], ['snow'], null]
   ];
   const t = THEMES.find(x => x[0] === Q) || THEMES.find(x => x[1]()); if (!t) return; window.BB_SEASON = t[0]; // the main page's house reads this
   const [name, , greet0, [c1, c2], band0, fall0] = t;
