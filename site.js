@@ -10,7 +10,7 @@ if($('qf')){const F=$('qf'),out=$('sent'),btn=F.querySelector('[type=submit]');
     const rows={Name:v('qname'),Phone:v('qphone'),Email:v('qemail'),Town:v('qtown'),Service:v('qsvc'),'How often':v('qfreq'),Details:v('qmsg'),...(window.BBREF?{Referral:window.BBREF}:{}),'Sent from':'brightbroomco.com quote form'};
     const mail='mailto:brightbroomny@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(Object.entries(rows).map(([k,x])=>k+': '+x).join('\n'));
     const label=btn.textContent;btn.disabled=true;btn.textContent='Sending...';out.textContent='';
-    let ok=false;const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
+    let ok=false;const c=new AbortController(),t=setTimeout(()=>c.abort(),60000);
     try{
       const r=await fetch('https://formsubmit.co/ajax/591d232a47c715f1f269aafd0686a9db',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},
         body:JSON.stringify({...rows,_subject:subject,_template:'table',_honey:v('qhoney'),...(v('qemail')?{_replyto:v('qemail')}:{})})});
