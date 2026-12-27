@@ -66,6 +66,7 @@
       <label>Are you 18 or older?<select id="a18" required><option value="">Choose one</option><option>Yes</option><option>No</option></select></label>
       <label>Can you legally work in the U.S.?<select id="aauth" required><option value="">Choose one</option><option>Yes</option><option>No</option></select></label>
       <label>Can you do the physical work: stairs, bending, carrying supplies, with or without accommodation?<select id="aphys" required><option value="">Choose one</option><option>Yes</option><option>No</option><option>Let us talk about it</option></select></label>
+      <label>Do you speak fluent English?<select id="aeng" required><option value="">Choose one</option><option>Yes, fluent</option><option>Some</option><option>Very little</option></select></label>
       <label>OK in homes with cats or dogs?<select id="apets" required><option value="">Choose one</option><option>Yes</option><option>No</option></select></label>
       <label class="full">How did you hear about us?<select id="asrc"><option value="">Choose one</option><option>Facebook</option><option>Instagram</option><option>A friend or our crew</option><option>Google</option><option>Other</option></select></label>
       <label class="ck full"><input type="checkbox" id="aok" required><span>What I wrote is true, and Bright Broom can call me about working together.</span></label>
@@ -91,7 +92,7 @@ F.addEventListener('submit',async e=>{e.preventDefault();
 const days=[...F.querySelectorAll('[name=day]:checked')].map(x=>x.value).join(', ');
 if(!days){out.textContent='Please pick the days you can work.';F.querySelector('[name=day]').focus();return}
 const subject='Job application: '+v('aname')+' - '+v('aarea')+' ('+v('atown')+')';
-const rows={Name:v('aname'),Phone:v('aphone'),Email:v('aemail'),'Lives in':v('atown'),'Wants to work in':v('aarea'),'Best time to call':v('acall'),'Part or full time':v('ahours'),'Can start':v('astart'),Days:days,Hours:v('atimes'),'Cleaning experience':v('aexp'),Transportation:v('acar'),'Last jobs':v('ajobs'),Reference:[v('aref'),v('arefp')].filter(Boolean).join(', '),'Why them':v('awhy'),'18 or older':v('a18'),'Can legally work in the U.S.':v('aauth'),'Physical work':v('aphys'),'OK with pets':v('apets'),'Heard about us':v('asrc'),'Sent from':'brightbroomco.com/apply-connecticut'};
+const rows={Name:v('aname'),Phone:v('aphone'),Email:v('aemail'),'Lives in':v('atown'),'Wants to work in':v('aarea'),'Best time to call':v('acall'),'Part or full time':v('ahours'),'Can start':v('astart'),Days:days,Hours:v('atimes'),'Cleaning experience':v('aexp'),Transportation:v('acar'),'Last jobs':v('ajobs'),Reference:[v('aref'),v('arefp')].filter(Boolean).join(', '),'Why them':v('awhy'),'18 or older':v('a18'),'Can legally work in the U.S.':v('aauth'),'Physical work':v('aphys'),'Speaks English':v('aeng'),'OK with pets':v('apets'),'Heard about us':v('asrc'),'Sent from':'brightbroomco.com/apply-connecticut'};
 for(const k in rows)if(!rows[k])delete rows[k];
 const label=btn.textContent;btn.disabled=true;btn.textContent='Sending...';out.textContent='';const w=setTimeout(()=>{out.textContent='Still sending. This can take up to a minute, please keep this page open.'},6000);
 let ok=false,slow=false;const c=new AbortController(),t=setTimeout(()=>{slow=true;c.abort()},60000);
