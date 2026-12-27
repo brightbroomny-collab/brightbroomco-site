@@ -12,7 +12,7 @@ if($('qf')){const F=$('qf'),out=$('sent'),btn=F.querySelector('[type=submit]');
     const label=btn.textContent;btn.disabled=true;btn.textContent='Sending...';out.textContent='';
     let ok=false;const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
     try{
-      const r=await fetch('https://formsubmit.co/ajax/brightbroomny@gmail.com',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},
+      const r=await fetch('https://formsubmit.co/ajax/591d232a47c715f1f269aafd0686a9db',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},
         body:JSON.stringify({...rows,_subject:subject,_template:'table',_honey:v('qhoney'),...(v('qemail')?{_replyto:v('qemail')}:{})})});
       const j=await r.json();ok=r.ok&&String(j.success)==='true';
     }catch(_){}
