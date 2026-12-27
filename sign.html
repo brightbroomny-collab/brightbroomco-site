@@ -9,7 +9,7 @@ main{max-width:680px;margin:0 auto;padding:8px 18px 48px}h1{font-size:24px;line-
 .bb-hl{background:#fff1b8;border:2px solid #e2a400;border-left-width:8px;border-radius:12px;padding:10px 12px;margin:8px 0}
 .top{background:#eef4ec;border:1px solid #9ab79f;border-radius:14px;padding:12px 14px;margin:14px 0}.top a{color:#2b7540;font-weight:700}
 .box{margin:24px 0 0;border:2px solid #2b7540;border-radius:16px;padding:16px;background:#fff}label{display:block;font-weight:700;margin:12px 0 4px}
-input[type=text]{width:100%;height:50px;border:1.5px solid #8a978b;border-radius:10px;padding:0 12px;font:17px Lexend,system-ui,sans-serif}
+input[type=text],input[type=email],input[type=tel]{width:100%;height:50px;border:1.5px solid #8a978b;border-radius:10px;padding:0 12px;font:17px Lexend,system-ui,sans-serif}
 canvas{width:100%;height:130px;border:1.5px dashed #7d8b7e;border-radius:10px;background:#fff;touch-action:none;display:block}
 label.ck{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin-top:14px;font-weight:600}label.ck.o{font-weight:400}.ck input{width:24px;height:24px;flex:none;margin:0;accent-color:#2b7540}
 button.go,a.b{display:block;width:100%;min-height:54px;margin-top:16px;border-radius:12px;border:2px solid #2b7540;background:#2b7540;color:#fff;font:700 18px Lexend,system-ui,sans-serif;text-decoration:none;padding:12px;text-align:center;cursor:pointer}
@@ -20,6 +20,7 @@ button.go:disabled{opacity:.7}a.b{background:#fff;color:#2b7540}.ln{background:n
 </style></head><body><header>Bright Broom Cleaning</header><main>
 <section id="read" hidden><div class="top"><b>Please read, then sign at the bottom.</b> It takes about 2 minutes. No account or sign-in needed. Questions? Call <a href="tel:+18602727632">(860) 272-7632</a>.</div><div id="doc"></div>
 <form class="box" id="f" novalidate><b style="font-size:19px">Sign</b><label for="nm">Your full name</label><input type="text" id="nm" autocomplete="name" maxlength="80">
+<label for="em">Your email</label><input type="email" id="em" autocomplete="email" inputmode="email" maxlength="120"><label for="ph">Your cell phone</label><input type="tel" id="ph" autocomplete="tel" inputmode="tel" maxlength="24"><p style="margin:6px 0 0;font-size:14px;color:#4a574b">Please make sure both are right. We use them for reminders, bills and updates.</p>
 <label id="sl">Signature (use your finger)</label><canvas id="pad" width="680" height="260" aria-labelledby="sl"></canvas><button type="button" class="ln" id="clr">Clear signature</button>
 <label class="ck"><input type="checkbox" id="ar"><span>I understand my original term continues (or, if I have no original term, my first 3-month term starts today), and after it ends this agreement renews automatically every 3 months (every 12 months if I pay specialty installments) unless I tell Bright Broom to stop.</span></label>
 <label class="ck"><input type="checkbox" id="p1"><span>Required: I agree that Bright Broom takes close-up documentation photos (such as toilets, sinks, showers and appliances) at each clean. I get a copy in my app after every clean.</span></label>
@@ -37,7 +38,7 @@ const done=r=>{screen('','\u2713','Signed! We got it.','Thank you, '+r.n+'. You\
 try{window.opener&&window.opener.postMessage({bbSigned:'agreement-'+r.v,at:r.t},'*')}catch(_){}};
 const send=async r=>{last=r;screen('wait','\u25CC','Sending your signature...','Please keep this page open. This can take up to a minute.',false,false);
 const when=new Date(r.t).toLocaleString('en-US',{timeZone:'America/New_York'})+' ET';
-const rows={'Full name (my signature)':r.n,'Agreement version':r.v,'I agree, including automatic renewal':'Yes','Documentation photos':'Yes','Marketing photos':r.m==='Yes'?'Yes':'No',Signed:when,'Client id':r.c,'Sent from':'brightbroomco.com/sign'};
+const rows={'Full name (my signature)':r.n,...(r.e?{Email:r.e,Phone:r.p}:{}),'Agreement version':r.v,'I agree, including automatic renewal':'Yes','Documentation photos':'Yes','Marketing photos':r.m==='Yes'?'Yes':'No',Signed:when,'Client id':r.c,'Sent from':'brightbroomco.com/sign'};
 const text=Object.entries(rows).map(([k,v])=>k+': '+v).join('\n')+'\n[BB:'+r.c+':agreement-'+r.v+']';
 const f=document.createElement('form');f.method='POST';f.action='https://docs.google.com/forms/d/e/1FAIpQLSdxltfOk8t5foKSmot-H5Ccaw54kyxF2QdIR_Q39gLEgOUBxA/formResponse';f.hidden=true;
 const add=(k,v)=>{const i=document.createElement('textarea');i.name=k;i.value=v;f.appendChild(i)};add('entry.1105857701',text);add('fvv','1');add('pageHistory','0');
@@ -59,8 +60,9 @@ pad.addEventListener('pointerdown',e=>{dr=true;try{pad.setPointerCapture(e.point
 pad.addEventListener('pointermove',e=>{if(!dr)return;x.lineTo(...pt(e));x.stroke();ink++});
 ['pointerup','pointercancel'].forEach(n=>pad.addEventListener(n,()=>{dr=false}));
 $('clr').onclick=()=>{x.clearRect(0,0,pad.width,pad.height);ink=0};
-$('f').addEventListener('submit',e=>{e.preventDefault();const n=$('nm').value.trim();
-const bad=!n?'Please type your full name.':ink<3?'Please sign in the box.':!$('ar').checked?'Please check the automatic renewal box.':!$('p1').checked?'Please check the required documentation photos box.':!$('ok').checked?'Please check that you agree.':'';
+const fmt=v=>{const d=String(v).replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');return d.length===10?'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6):''},chk=(e,p)=>!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(e)?'Please check your email address.':!p?'Please type your 10-digit cell number.':'';
+$('f').addEventListener('submit',e=>{e.preventDefault();const n=$('nm').value.trim(),em=$('em').value.trim(),ph=fmt($('ph').value),cb=chk(em,ph);
+const bad=!n?'Please type your full name.':cb?cb:ink<3?'Please sign in the box.':!$('ar').checked?'Please check the automatic renewal box.':!$('p1').checked?'Please check the required documentation photos box.':!$('ok').checked?'Please check that you agree.':'';
 $('err').textContent=bad;$('err').hidden=!bad;if(bad)return;
-send({v:V,c:who[0],n,m:$('p2').checked?'Yes':'No',t:new Date().toISOString()})})})();
+send({v:V,c:who[0],n,e:em,p:ph,m:$('p2').checked?'Yes':'No',t:new Date().toISOString()})})})();
 </script></body></html>

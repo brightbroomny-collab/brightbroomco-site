@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin"><title>Confirm your contact info | Bright Broom Cleaning</title>
+<style>
+@font-face{font-family:Lexend;src:url(fonts/lexend.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#fdfcf8;color:#16261a;font:16px/1.55 Lexend,system-ui,-apple-system,sans-serif}
+header{background:#2b7540;color:#fff;padding:14px 18px;font-weight:700;font-size:18px;text-align:center}
+main{max-width:680px;margin:0 auto;padding:8px 18px 48px}h1{font-size:24px;line-height:1.25;margin:14px 0 4px;color:#2b7540}h4{margin:18px 0 4px;font-size:16.5px}ul{padding-left:20px;margin:4px 0}
+.bb-hl{background:#fff1b8;border:2px solid #e2a400;border-left-width:8px;border-radius:12px;padding:10px 12px;margin:8px 0}
+.top{background:#eef4ec;border:1px solid #9ab79f;border-radius:14px;padding:12px 14px;margin:14px 0}.top a{color:#2b7540;font-weight:700}
+.box{margin:24px 0 0;border:2px solid #2b7540;border-radius:16px;padding:16px;background:#fff}label{display:block;font-weight:700;margin:12px 0 4px}
+input{width:100%;height:50px;border:1.5px solid #8a978b;border-radius:10px;padding:0 12px;font:17px Lexend,system-ui,sans-serif}
+canvas{width:100%;height:130px;border:1.5px dashed #7d8b7e;border-radius:10px;background:#fff;touch-action:none;display:block}
+label.ck{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin-top:14px;font-weight:600}label.ck.o{font-weight:400}.ck input{width:24px;height:24px;flex:none;margin:0;accent-color:#2b7540}
+button.go,a.b{display:block;width:100%;min-height:54px;margin-top:16px;border-radius:12px;border:2px solid #2b7540;background:#2b7540;color:#fff;font:700 18px Lexend,system-ui,sans-serif;text-decoration:none;padding:12px;text-align:center;cursor:pointer}
+button.go:disabled{opacity:.7}a.b{background:#fff;color:#2b7540}.ln{background:none;border:0;color:#4a574b;text-decoration:underline;font:14px Lexend,system-ui,sans-serif;padding:8px 0}
+#err{color:#a3201a;font-weight:700;margin-top:12px}
+.end{max-width:440px;margin:40px auto 0;text-align:center;background:#fff;border:1px solid #d6e0d3;border-radius:18px;padding:30px 22px}.big{width:66px;height:66px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:#e8f3ea;border:2px solid #2b7540;font-size:32px;color:#2b7540}
+.bad .big{background:#fff4d6;border-color:#b87a00;color:#7a4f00}.bad h1{color:#7a4f00}.spin{animation:s 1s linear infinite}@keyframes s{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+</style></head><body><header>Bright Broom Cleaning</header><main>
+<section id="read" hidden><h1>Is this still the best way to reach you?</h1><p style="margin:0">Type the email and cell number you want us to use for visit reminders, bills and updates. It takes 20 seconds, with no login.</p>
+<form class="box" id="f" novalidate style="margin-top:16px"><label for="em" style="margin-top:0">Email</label><input type="email" id="em" autocomplete="email" inputmode="email" maxlength="120" placeholder="you@example.com">
+<label for="ph">Cell phone</label><input type="tel" id="ph" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="(860) 555-0123">
+<label class="ck o"><input type="checkbox" id="ok"><span>Yes, these are correct.</span></label>
+<div id="err" role="alert" hidden></div><button class="go" id="go">Confirm</button></form>
+<p style="font-size:14px;color:#4a574b">Questions? Call <a style="color:#2b7540;font-weight:700" href="tel:+18602727632">(860) 272-7632</a>.</p></section>
+<section id="end" class="end" aria-live="polite" hidden><div class="big"><span id="i"></span></div><h1 id="h"></h1><p id="p"></p><button class="go" id="again" type="button" hidden>Try again</button><a class="b" id="call" href="tel:+18602727632" hidden>Call (860) 272-7632</a></section>
+</main><script>
+(()=>{const M={"fjf6xj2x":"legacy-ct-1","j4tarvxc":"legacy-ct-2","a7tsc7ry":"legacy-ct-3","x8fdqck7":"legacy-ct-4","fbcrqcmu":"legacy-ct-5","bh8ypaeh":"legacy-ct-6","arpt6myn":"legacy-ct-7","cbs9j9zz":"legacy-ct-8","z9hwcm6w":"legacy-ct-9","eeb8qxb9":"legacy-ct-10","89zunx86":"legacy-ct-12","dntsncbt":"legacy-ny-1","vy5cragp":"legacy-ny-2","m2ttawu4":"legacy-ny-3","9nceq92b":"legacy-ny-4","vpf9vqyq":"legacy-ny-5","xyfy4f5c":"legacy-ny-6","gtzgth2z":"legacy-ny-7","f68aajj3":"legacy-ny-8","9zphcqd3":"legacy-ny-9","9bh3w42t":"legacy-ny-10","yntkd39k":"legacy-ny-11","aazy2xv3":"legacy-ny-12","nabatxgj":"legacy-ny-13","aamhbfy6":"legacy-ny-14","mfnjssv9":"legacy-ny-15","bm3p66x9":"legacy-ny-16","ynqdk42s":"legacy-ny-17","gxkh384m":"sq-timothy","fuzdeab5":"sq-magdelene","6c2wkbb8":"sq-wendy","5f8u89k5":"sq-marissa","aggb2fds":"legacy-ct-11","nccwd2gy":"legacy-ny-9-paola"},$=i=>document.getElementById(i),who=M[location.hash.slice(1).toLowerCase()];let last=null;
+const screen=(cls,ic,h,p,again,call)=>{$('read').hidden=true;$('end').hidden=false;$('end').className='end '+cls;$('i').className=cls==='wait'?'spin':'';$('i').textContent=ic;$('h').textContent=h;$('p').textContent=p;$('again').hidden=!again;$('call').hidden=!call;scrollTo(0,0)};
+if(!who)return screen('bad','!','This link isn\u2019t complete','Please open the full link we sent you, or call us and we\u2019ll help.',false,true);
+const send=async r=>{last=r;screen('wait','\u25CC','Saving...','One moment, please.',false,false);
+const text='Contact info confirmed\nEmail: '+r.e+'\nPhone: '+r.p+'\nConfirmed: '+new Date(r.t).toLocaleString('en-US',{timeZone:'America/New_York'})+' ET\nClient id: '+who+'\nSent from: brightbroomco.com/contact\n[BB:'+who+':contact]';
+const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);
+try{await fetch('https://docs.google.com/forms/d/e/1FAIpQLScHAzLzJAgJ8pvqYi0BXkiDOoQ6n2XZ7q6qNgMK89RPvVC7ug/formResponse',{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.278754662':text,fvv:'1',pageHistory:'0'}),signal:c.signal});
+screen('','\u2713','Got it, thank you!','We\u2019ll use '+r.e+' and '+r.p+'. You can close this page.',false,false)}
+catch(_){screen('bad','!','That didn\u2019t go through','Please try again, or call us and we\u2019ll help.',true,true)}finally{clearTimeout(t)}};
+$('again').onclick=()=>last&&send(last);$('read').hidden=false;
+const fmt=v=>{const d=String(v).replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');return d.length===10?'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6):''},chk=(e,p)=>!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(e)?'Please check your email address.':!p?'Please type your 10-digit cell number.':'';
+$('f').addEventListener('submit',ev=>{ev.preventDefault();const e=$('em').value.trim(),p=fmt($('ph').value);
+const bad=chk(e,p)||(!$('ok').checked?'Please check the box if these are correct.':'');$('err').textContent=bad;$('err').hidden=!bad;if(!bad)send({e,p,t:new Date().toISOString()})})})();
+</script></body></html>
