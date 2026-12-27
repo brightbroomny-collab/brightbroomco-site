@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Sign your agreement | Bright Broom Cleaning</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin"><title>Sign your agreement | Bright Broom Cleaning</title>
 <style>
 @font-face{font-family:Lexend;src:url(fonts/lexend.woff2) format("woff2");font-weight:100 900;font-display:swap}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#fdfcf8;color:#16261a;font:16px/1.55 Lexend,system-ui,-apple-system,sans-serif}
@@ -39,7 +39,7 @@ const send=async r=>{last=r;screen('wait','\u25CC','Sending your signature...','
 const when=new Date(r.t).toLocaleString('en-US',{timeZone:'America/New_York'})+' ET';
 const rows={'Full name (my signature)':r.n,'Agreement version':r.v,'I agree, including automatic renewal':'Yes','Documentation photos':'Yes','Marketing photos':r.m==='Yes'?'Yes':'No',Signed:when,'Client id':r.c,'Sent from':'brightbroomco.com/sign'};
 let ok=false;const c=new AbortController(),t=setTimeout(()=>c.abort(),60000);
-try{const q=await fetch('https://formsubmit.co/ajax/591d232a47c715f1f269aafd0686a9db',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...rows,_subject:'Signed the service agreement '+r.v+' \u00b7 '+r.n+' [BB:'+r.c+':agreement-'+r.v+']',_template:'table'})});const j=await q.json();ok=q.ok&&String(j.success)==='true'}catch(_){}
+try{const q=await fetch('https://formsubmit.co/ajax/591d232a47c715f1f269aafd0686a9db',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...rows,_subject:'Signed the service agreement '+r.v+' \u00b7 '+r.n+' [BB:'+r.c+':agreement-'+r.v+']',_template:'table'})});const j=await q.json();window.bbResp=j;ok=q.ok&&String(j.success)==='true'}catch(_){}
 clearTimeout(t);if(ok){try{localStorage.setItem(key(r),JSON.stringify(r))}catch(_){}done(r)}else screen('bad','!','That didn\u2019t go through','We may not have your signature yet. Please try again, or call us and we\u2019ll help.',true,true)};
 $('again').onclick=()=>last&&send(last);
 const prior=c=>{try{return JSON.parse(localStorage.getItem('bbsig-'+c+'-'+V)||'null')}catch(_){return null}};
