@@ -86,7 +86,7 @@
     <p><a href="tel:+18602727632">(860) 272-7632</a> · <a href="https://www.instagram.com/brightbroomco/" target="_blank" rel="noopener">Instagram @brightbroomco</a> · <a href="privacy.html">Privacy</a> · <a href="privacy.html#terms">Terms</a> · © <span id="yr">2026</span></p>
   </div>
 </footer>
-<script src="site.js?v=12"></script>
+<script src="site.js?v=13"></script>
 <script>
 (()=>{const g=i=>document.getElementById(i),v=i=>g(i).value.trim(),F=g('af'),out=g('asent'),btn=F.querySelector('[type=submit]');
 
@@ -97,9 +97,10 @@ const subject='Job application: '+v('aname')+' - '+v('aarea')+' ('+v('atown')+')
 const rows={Name:v('aname'),Phone:v('aphone'),Email:v('aemail'),'Lives in':v('atown'),'Wants to work in':v('aarea'),'Best time to call':v('acall'),'Part or full time':v('ahours'),'Can start':v('astart'),Days:days,Hours:v('atimes'),'Cleaning experience':v('aexp'),Transportation:v('acar'),'Last jobs':v('ajobs'),Reference:[v('aref'),v('arefp')].filter(Boolean).join(', '),'Why them':v('awhy'),'18 or older':v('a18'),'Can legally work in the U.S.':v('aauth'),'Physical work':v('aphys'),'Speaks English':v('aeng'),'OK with pets':v('apets'),'Heard about us':v('asrc'),'Sent from':'brightbroomco.com/apply-new-york'};
 for(const k in rows)if(!rows[k])delete rows[k];
 const label=btn.textContent;btn.disabled=true;btn.textContent='Sending...';out.textContent='';const w=setTimeout(()=>{out.textContent='Still sending. This can take up to a minute, please keep this page open.'},6000);
-let ok=false,slow=false;const c=new AbortController(),t=setTimeout(()=>{slow=true;c.abort()},60000);
-try{const r=await fetch('https://formsubmit.co/ajax/591d232a47c715f1f269aafd0686a9db',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...rows,_subject:subject,_template:'table',_honey:v('ahoney'),...(v('aemail')?{_replyto:v('aemail')}:{})})});const j=await r.json();ok=r.ok&&String(j.success)==='true'}catch(_){}
-clearTimeout(t);clearTimeout(w);btn.disabled=false;btn.textContent=label;
+let slow=false;const c=new AbortController(),t=setTimeout(()=>{slow=true;c.abort()},60000);
+const post=fetch('https://formsubmit.co/ajax/591d232a47c715f1f269aafd0686a9db',{method:'POST',keepalive:true,signal:c.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...rows,_subject:subject,_template:'table',_honey:v('ahoney'),...(v('aemail')?{_replyto:v('aemail')}:{})})}).then(async r=>r.ok&&String((await r.json()).success)==='true');
+const ok=await bbAny([bbSave(subject,rows,v('ahoney')),post]);
+clearTimeout(w);btn.disabled=false;btn.textContent=label;
 if(ok){F.reset();out.textContent='Thank you! We have your application. We read every one and will call you if it looks like a good fit.'}
 else{out.textContent=slow?'This is taking longer than it should. We may already have your application. To be sure, call (860) 272-7632, or ':'That did not go through. Please call (860) 272-7632, or ';const l=document.createElement('a');l.href='mailto:brightbroomny@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(Object.entries(rows).map(([k,x])=>k+': '+x).join('\n'));l.textContent='send it by email';out.append(l,'.')}
 out.scrollIntoView({block:'nearest'})})})();

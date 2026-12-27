@@ -1,5 +1,11 @@
 const $=i=>document.getElementById(i);
 document.querySelectorAll('.ba').forEach(b=>{const r=b.querySelector('input'),t=b.querySelector('.top'),bar=b.querySelector('.bar');r.addEventListener('input',()=>{t.style.clipPath=`inset(0 ${100-r.value}% 0 0)`;bar.style.left=r.value+'%'})});
+// Dec 27 2026: every form is also saved in our Google form "Bright Broom website requests", so a request still arrives when the email service is down
+window.bbSave=async(subject,rows,hp)=>{if(hp)return false;const b=new URLSearchParams({'entry.278754662':subject+'\n'+Object.entries(rows).map(([k,x])=>k+': '+x).join('\n'),fvv:'1',pageHistory:'0'});
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);
+  try{await fetch('https://docs.google.com/forms/d/e/1FAIpQLScHAzLzJAgJ8pvqYi0BXkiDOoQ6n2XZ7q6qNgMK89RPvVC7ug/formResponse',{method:'POST',mode:'no-cors',body:b,signal:c.signal});return true}catch(_){return false}finally{clearTimeout(t)}};
+// true as soon as one of the sends works, false only when all fail
+window.bbAny=ps=>new Promise(d=>{let n=ps.length;ps.forEach(p=>p.catch(()=>false).then(r=>{if(r)d(true);else if(!--n)d(false)}))});
 // quote form: sends the request straight to our inbox; if that ever fails, the visitor gets the call number and an email link with everything filled in
 if($('qf')){const F=$('qf'),out=$('sent'),btn=F.querySelector('[type=submit]');
   F.addEventListener('submit',async e=>{
@@ -10,13 +16,11 @@ if($('qf')){const F=$('qf'),out=$('sent'),btn=F.querySelector('[type=submit]');
     const rows={Name:v('qname'),Phone:v('qphone'),Email:v('qemail'),Town:v('qtown'),Service:v('qsvc'),'How often':v('qfreq'),Details:v('qmsg'),...(window.BBREF?{Referral:window.BBREF}:{}),'Sent from':'brightbroomco.com quote form'};
     const mail='mailto:brightbroomny@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(Object.entries(rows).map(([k,x])=>k+': '+x).join('\n'));
     const label=btn.textContent;btn.disabled=true;btn.textContent='Sending...';out.textContent='';
-    let ok=false;const c=new AbortController(),t=setTimeout(()=>c.abort(),60000);
-    try{
-      const r=await fetch('https://formsubmit.co/ajax/591d232a47c715f1f269aafd0686a9db',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},
-        body:JSON.stringify({...rows,_subject:subject,_template:'table',_honey:v('qhoney'),...(v('qemail')?{_replyto:v('qemail')}:{})})});
-      const j=await r.json();ok=r.ok&&String(j.success)==='true';
-    }catch(_){}
-    clearTimeout(t);btn.disabled=false;btn.textContent=label;
+    const c=new AbortController(),t=setTimeout(()=>c.abort(),60000);
+    const post=fetch('https://formsubmit.co/ajax/591d232a47c715f1f269aafd0686a9db',{method:'POST',keepalive:true,signal:c.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({...rows,_subject:subject,_template:'table',_honey:v('qhoney'),...(v('qemail')?{_replyto:v('qemail')}:{})})}).then(async r=>r.ok&&String((await r.json()).success)==='true');
+    const ok=await bbAny([bbSave(subject,rows,v('qhoney')),post]);
+    btn.disabled=false;btn.textContent=label;
     if(ok){F.reset();out.textContent='Thank you! We have your request and will get back to you within 24 hours. Need us sooner? Call (860) 272-7632.'}
     else{out.textContent='That did not go through. Please call (860) 272-7632, or ';const l=document.createElement('a');l.href=mail;l.textContent='send it by email';out.append(l,'.')}
     out.scrollIntoView({block:'nearest'});
