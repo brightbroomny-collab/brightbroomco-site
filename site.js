@@ -1,10 +1,25 @@
 const $=i=>document.getElementById(i);
 document.querySelectorAll('.ba').forEach(b=>{const r=b.querySelector('input'),t=b.querySelector('.top'),bar=b.querySelector('.bar');r.addEventListener('input',()=>{t.style.clipPath=`inset(0 ${100-r.value}% 0 0)`;bar.style.left=r.value+'%'})});
-if($('qf')){$('qf').addEventListener('submit',e=>{
+// quote form: sends the request straight to our inbox; if that ever fails, the visitor gets the call number and an email link with everything filled in
+if($('qf')){const F=$('qf'),out=$('sent'),btn=F.querySelector('[type=submit]');
+  F.addEventListener('submit',async e=>{
     e.preventDefault();
-    const body=`Name: ${$('qname').value}\nPhone: ${$('qphone').value}\nEmail: ${$('qemail').value}\nTown: ${$('qtown').value}\nService: ${$('qsvc').value}\nHow often: ${$('qfreq').value}\n\n${window.BBREF?window.BBREF+'\n':''}${$('qmsg').value}\n\n(Sent from the brightbroomco.com quote form)`;
-    location.href='mailto:brightbroomny@gmail.com?subject='+encodeURIComponent('Website quote request: '+$('qname').value+' - '+($('qtown').value||'town not given'))+'&body='+encodeURIComponent(body);
-    $('sent').textContent='Your email app should open with your request filled in. Press send there. If it does not open, call or email us at the addresses on the left.';
+    const v=i=>$(i)?$(i).value.trim():'';
+    if(!v('qphone')&&!v('qemail')){out.textContent='Please add a phone number or an email so we can get back to you.';$('qphone').focus();return}
+    const subject='Website quote request: '+v('qname')+' - '+(v('qtown')||'town not given');
+    const rows={Name:v('qname'),Phone:v('qphone'),Email:v('qemail'),Town:v('qtown'),Service:v('qsvc'),'How often':v('qfreq'),Details:v('qmsg'),...(window.BBREF?{Referral:window.BBREF}:{}),'Sent from':'brightbroomco.com quote form'};
+    const mail='mailto:brightbroomny@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(Object.entries(rows).map(([k,x])=>k+': '+x).join('\n'));
+    const label=btn.textContent;btn.disabled=true;btn.textContent='Sending...';out.textContent='';
+    let ok=false;const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
+    try{
+      const r=await fetch('https://formsubmit.co/ajax/brightbroomny@gmail.com',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({...rows,_subject:subject,_template:'table',_honey:v('qhoney'),...(v('qemail')?{_replyto:v('qemail')}:{})})});
+      const j=await r.json();ok=r.ok&&String(j.success)==='true';
+    }catch(_){}
+    clearTimeout(t);btn.disabled=false;btn.textContent=label;
+    if(ok){F.reset();out.textContent='Thank you! We have your request and will get back to you within 24 hours. Need us sooner? Call (860) 272-7632.'}
+    else{out.textContent='That did not go through. Please call (860) 272-7632, or ';const l=document.createElement('a');l.href=mail;l.textContent='send it by email';out.append(l,'.')}
+    out.scrollIntoView({block:'nearest'});
   });}
 // come from another page with a service in mind
 if($('qsvc')&&location.hash==='#office')$('qsvc').value='Office cleaning';
