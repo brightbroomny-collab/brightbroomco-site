@@ -67,11 +67,11 @@
 /* friend page: opened from a client's own link, friend.html#ref=<code>&by=<first name> */
 (()=>{const q=new URLSearchParams(location.hash.slice(1)),$=i=>document.getElementById(i);
 const by=(q.get('by')||'').replace(/[^\p{L}\p{M}' .-]/gu,'').trim().slice(0,30),ref=(q.get('ref')||'').replace(/[^A-Za-z0-9-]/g,'').slice(0,20);
-const day=new URLSearchParams(location.search).get('date')||new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date()),camp=day>='2026-12-26'&&day<='2027-02-13';
+const day=new URLSearchParams(location.search).get('date')||new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date()),camp=day>='2026-12-26'&&day<='2027-02-23';
 if(by){$('who').textContent=by+' sent you';$('hh').textContent=by+' thinks you\u2019ll love us'}
-$('offer').innerHTML=camp?'<ul class="f3" aria-label="The 50/50/50 offer"><li><b>50%</b>off your first clean</li><li><b>$50</b>off for '+(by||'your friend')+'</li><li><b>50</b>days only</li></ul><span>Start a regular plan (weekly, every 2 weeks or monthly) by February 13.</span>':'<b>Start with a free consultation</b><span>We walk through your home, answer your questions and build a plan that fits.</span>';
+$('offer').innerHTML=camp?'<ul class="f3" aria-label="The 50/50/50 offer"><li><b>50%</b>off your first clean</li><li><b>$50</b>off for '+(by||'your friend')+'</li><li><b>50</b>days only</li></ul><span>Start a regular plan (weekly, every 2 weeks or monthly) by February 23.</span>':'<b>Start with a free consultation</b><span>We walk through your home, answer your questions and build a plan that fits.</span>';
 $('say').textContent=by?'Tell us '+by+' sent you'+(ref?' (code '+ref+').':'.'):ref?'Mention code '+ref+' when you call.':'';
-$('fine').textContent=camp?'Offer for new households in our Connecticut and Long Island areas. Book a weekly, every-2-weeks or monthly plan by Feb 13, 2027, with your first clean by Mar 31. 50% off your first Standard Clean, before tax (deep, spring and specialty cleans not included). Your friend gets $50 off their next visit once your first clean is done and paid. No cash value.':'';
+$('fine').textContent=camp?'Offer for new households in our Connecticut and Long Island areas. Book a weekly, every-2-weeks or monthly plan by Feb 23, 2027, with your first clean by Mar 31. 50% off your first Standard Clean, before tax (deep, spring and specialty cleans not included). Your friend gets $50 off their next visit once your first clean is done and paid. No cash value.':'';
 window.BBREF=by||ref?'Referred by: '+(by||'a friend')+(ref?' (code '+ref+')':''):''})();
 </script>
 <script src="site.js?v=9"></script>
