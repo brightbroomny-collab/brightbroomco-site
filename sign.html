@@ -38,9 +38,11 @@ try{window.opener&&window.opener.postMessage({bbSigned:'agreement-'+r.v,at:r.t},
 const send=async r=>{last=r;screen('wait','\u25CC','Sending your signature...','Please keep this page open. This can take up to a minute.',false,false);
 const when=new Date(r.t).toLocaleString('en-US',{timeZone:'America/New_York'})+' ET';
 const rows={'Full name (my signature)':r.n,'Agreement version':r.v,'I agree, including automatic renewal':'Yes','Documentation photos':'Yes','Marketing photos':r.m==='Yes'?'Yes':'No',Signed:when,'Client id':r.c,'Sent from':'brightbroomco.com/sign'};
-let ok=false;const c=new AbortController(),t=setTimeout(()=>c.abort(),60000);
-try{const q=await fetch('https://formsubmit.co/ajax/591d232a47c715f1f269aafd0686a9db',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...rows,_subject:'Signed the service agreement '+r.v+' \u00b7 '+r.n+' [BB:'+r.c+':agreement-'+r.v+']',_template:'table'})});const j=await q.json();window.bbResp=j;ok=q.ok&&String(j.success)==='true'}catch(_){}
-clearTimeout(t);if(ok){try{localStorage.setItem(key(r),JSON.stringify(r))}catch(_){}done(r)}else screen('bad','!','That didn\u2019t go through','We may not have your signature yet. Please try again, or call us and we\u2019ll help.',true,true)};
+const text=Object.entries(rows).map(([k,v])=>k+': '+v).join('\n')+'\n[BB:'+r.c+':agreement-'+r.v+']';
+const f=document.createElement('form');f.method='POST';f.action='https://docs.google.com/forms/d/e/1FAIpQLSdxltfOk8t5foKSmot-H5Ccaw54kyxF2QdIR_Q39gLEgOUBxA/formResponse';f.hidden=true;
+const add=(k,v)=>{const i=document.createElement('textarea');i.name=k;i.value=v;f.appendChild(i)};add('entry.1105857701',text);add('fvv','1');add('pageHistory','0');
+document.body.appendChild(f);f.submit();
+setTimeout(()=>screen('bad','!','That didn\u2019t go through','We may not have your signature yet. Please try again, or call us and we\u2019ll help.',true,true),25000)};
 $('again').onclick=()=>last&&send(last);
 const prior=c=>{try{return JSON.parse(localStorage.getItem('bbsig-'+c+'-'+V)||'null')}catch(_){return null}};
 if(hash.startsWith('x.')){ // signature made inside the Bright Broom app
