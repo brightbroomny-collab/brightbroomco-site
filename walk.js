@@ -23,7 +23,7 @@
   };
   const svg = (k, x = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 440" width="200" height="440" ${x}>${ART[k]}</svg>`;
   grab.innerHTML = `<svg viewBox="0 0 200 226" aria-hidden="true"><g transform="rotate(32 100 113) translate(48 12) scale(.5)">${ART[T.tool]}</g></svg><span><b>${T.t}</b>${T.s}</span>`; grab.hidden = false;
-  const toolImg = new Image(); toolImg.src = 'data:image/svg+xml,' + encodeURIComponent(svg(T.tool));
+  const toolImg = new Image(), snow = new Image(); toolImg.src = f === 'winter' ? 'img/house/shovel.webp' : 'data:image/svg+xml,' + encodeURIComponent(svg(T.tool));
 
   const box = document.createElement('div'); box.className = 'walk'; box.id = 'walk';
   box.innerHTML = '<img class="lw" alt=""><img class="st" alt=""><canvas aria-hidden="true"></canvas><div class="wk"></div>';
@@ -31,19 +31,28 @@
   const [lw, st] = box.querySelectorAll('img'), cv = box.querySelector('canvas'), g = cv.getContext('2d'), hud = box.querySelector('.wk');
   const load = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, save = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 
-  let W, H, D, geo, cover, shade, pts, leaves, bits, won, on, crew, cur = null, last = null, tilt = 0, raf = 0, prev = 0, used = 0, near = false, shown = -1;
+  let W, H, D, S, Y0, geo, cover, shade, pts, leaves, bits, won, on, crew, cur = null, last = null, tilt = 0, raf = 0, prev = 0, used = 0, near = false, shown = -1;
   const rnd = (a, b) => a + Math.random() * (b - a), mk = () => { const c = document.createElement('canvas'); c.width = Math.round(W * D); c.height = Math.round(H * D); const x = c.getContext('2d'); x.scale(D, D); return [c, x]; };
-  const lft = y => (geo.l - geo.a * y / W) * W, rgt = y => (geo.r + geo.b * y / W) * W, wide = y => rgt(y) - lft(y);
-  const reach = y => wide(y) * (f === 'fall' ? .3 : .17);
+  // the canvas starts geo.E above the box, so it reaches the front steps. S is where the path begins, Y0 the first bit not hidden by the quote button
+  const lft = y => (geo.l - geo.a * (y / W - geo.E)) * W, rgt = y => (geo.r + geo.b * (y / W - geo.E)) * W, wide = y => rgt(y) - lft(y);
+  const blade = y => (.4 * wide(H) + .6 * wide(y)) * .0026; // how big the shovel is drawn: smaller up by the steps
+  const reach = y => f === 'winter' ? blade(y) * 68 : wide(y) * (f === 'fall' ? .3 : .17), flat = f === 'winter' ? .72 : 1;
 
   function shape(c, pad) { // the lumpy outline of whatever lies on the walk
     c.beginPath(); const s = W / 640 * (mq.matches ? 1.5 : 1);
-    for (let y = 16 * s; y < H + 30; y += 9 * s) for (const e of [lft(y) - pad + rnd(-5, 5) * s, rgt(y) + pad + rnd(-5, 5) * s]) { c.moveTo(e, y); c.arc(e, y, rnd(9, 17) * s, 0, 7); }
-    for (let x = lft(14); x < rgt(14); x += 10 * s) { const y = rnd(15, 22) * s; c.moveTo(x, y); c.arc(x, y, rnd(9, 14) * s, 0, 7); }
+    for (let y = S + 5 * s; y < H + 30; y += 9 * s) for (const e of [lft(y) - pad + rnd(-5, 5) * s, rgt(y) + pad + rnd(-5, 5) * s]) { c.moveTo(e, y); c.arc(e, y, rnd(9, 17) * s, 0, 7); }
+    for (let x = lft(S); x < rgt(S); x += 10 * s) { const y = S + rnd(4, 9) * s; c.moveTo(x, y); c.arc(x, y, rnd(4, 8) * s, 0, 7); }
     c.fill();
-    c.beginPath(); c.moveTo(lft(14 * s) - pad, 14 * s); c.lineTo(rgt(14 * s) + pad, 14 * s); c.lineTo(rgt(H) + pad, H + 9); c.lineTo(lft(H) - pad, H + 9); c.fill();
+    c.beginPath(); c.moveTo(lft(S) - pad, S + 4 * s); c.lineTo(rgt(S) + pad, S + 4 * s); c.lineTo(rgt(H) + pad, H + 9); c.lineTo(lft(H) - pad, H + 9); c.fill();
+  }
+  function paintSnow() { // the snowed-in walk is the same picture as the clear one, with the snow still on it, so the two always line up
+    const [c, x] = mk(), [c2, y2] = mk(); if (snow.complete && snow.naturalWidth) x.drawImage(snow, 0, 0, W, H);
+    const gr = y2.createLinearGradient(0, S, 0, H); gr.addColorStop(0, '#c2cad6'); gr.addColorStop(1, '#adb8c9'); y2.fillStyle = gr;
+    y2.beginPath(); y2.moveTo(lft(S), S); y2.lineTo(rgt(S), S); y2.lineTo(rgt(H), H); y2.lineTo(lft(H), H); y2.fill();
+    cover = [c, x]; shade = [c2, y2]; x.globalCompositeOperation = y2.globalCompositeOperation = 'destination-out';
   }
   function paint() { // snow, mud or sand on its own layer, plus a darker copy that gives it thickness
+    if (f === 'winter') return paintSnow();
     const [c, x] = mk(), s = W / 640 * (mq.matches ? 1.5 : 1), P = { winter: ['#f3f6fa', ['rgba(255,255,255,.5)', 'rgba(178,194,216,.2)'], .028], spring: ['rgba(104,76,46,.93)', ['rgba(66,44,24,.28)', 'rgba(146,112,72,.24)'], -.012], summer: ['#dcc291', ['rgba(247,228,184,.4)', 'rgba(170,134,82,.22)'], .004] }[f];
     x.fillStyle = P[0]; shape(x, P[2] * W);
     x.globalCompositeOperation = 'source-atop';
@@ -58,7 +67,7 @@
   }
   const LEAF = ['#c8511b', '#e08a1e', '#a83a1a', '#d9a322', '#8a4b1e', '#b8641f'];
   function rake() {
-    const n = 230, a = []; for (let i = 0; i < n; i++) { const y = H * Math.sqrt(rnd(.003, 1)) - 4; a.push({ x: rnd(lft(y) + 4, rgt(y) - 4), y: Math.max(8, y), z: 0, vx: 0, vy: 0, vz: 0, r: rnd(0, 6.3), vr: 0, s: wide(y) * rnd(.034, .052), c: LEAF[i % 6], k: rnd(.55, 1), out: false }); }
+    const n = 230, a = []; for (let i = 0; i < n; i++) { const y = S + (H - S) * Math.sqrt(rnd(.003, 1)) - 4; a.push({ x: rnd(lft(y) + 4, rgt(y) - 4), y: Math.max(S + 6, y), z: 0, vx: 0, vy: 0, vz: 0, r: rnd(0, 6.3), vr: 0, s: wide(y) * rnd(.034, .052), c: LEAF[i % 6], k: rnd(.55, 1), out: false }); }
     return a.sort((p, q) => p.y - q.y);
   }
   function drawLeaf(l) {
@@ -71,11 +80,15 @@
   }
   // take a round bite out of the cover, a little ragged at the edge
   function bite(x, y) {
-    const r = reach(y);
-    for (const [, c] of [cover, shade]) { const soft = f === 'winter' ? .86 : .5, gr = c.createRadialGradient(x, y, r * soft, x, y, r * 1.06); gr.addColorStop(0, '#000'); gr.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gr; c.beginPath(); c.arc(x, y, r * 1.06, 0, 7); c.fill(); }
-    for (const p of pts) if (!p.d && (p.x - x) ** 2 + (p.y - y) ** 2 < r * r * .92) { p.d = true; if (bits.length < 170) for (let i = 0; i < (f === 'spring' ? 1 : 2); i++) bits.push(bit(p.x, p.y)); }
+    const r = reach(y) * (f === 'winter' ? rnd(.95, 1.05) : 1);
+    const chips = f === 'winter' ? [0, 1, 2, 3].map(() => { const a = rnd(0, 6.3), d = r * rnd(.86, 1); return [Math.cos(a) * d, Math.sin(a) * d, r * rnd(.08, .2)]; }) : []; // snow breaks off in lumps
+    for (const [, c] of [cover, shade]) {
+      const gr = c.createRadialGradient(0, 0, r * (f === 'winter' ? .97 : .5), 0, 0, r * 1.06); gr.addColorStop(0, '#000'); gr.addColorStop(1, 'rgba(0,0,0,0)'); c.save(); c.translate(x, y); c.scale(1, flat); c.fillStyle = gr; c.beginPath(); c.arc(0, 0, r * 1.06, 0, 7); c.fill();
+      c.fillStyle = '#000'; for (const [m, n, q] of chips) { c.beginPath(); c.arc(m, n, q, 0, 7); c.fill(); } c.restore();
+    }
+    for (const p of pts) if (!p.d && (p.x - x) ** 2 + ((p.y - y) / flat) ** 2 < r * r * .92) { p.d = true; if (bits.length < 170) for (let i = 0; i < (f === 'spring' ? 1 : 2); i++) bits.push(bit(p.x, p.y)); }
   }
-  const bit = (x, y) => { const m = f === 'winter' ? 1 : f === 'spring' ? .7 : .55, v = tilt * 60; return { x, y, vx: rnd(-90, 90) + v, vy: rnd(-190, -70) * m, r: rnd(2, f === 'winter' ? 7 : 3.2) * W / 640 * (mq.matches ? 1.5 : 1), t: 0, l: rnd(.45, .85), c: { winter: ['#fff', '#e3eaf4'], spring: ['#6b4d2e', '#bfe3f5'], summer: ['#dcc291', '#c9a868'] }[f]?.[Math.random() * 2 | 0] }; };
+  const bit = (x, y) => { const m = f === 'winter' ? 1 : f === 'spring' ? .7 : .55, v = tilt * 60 + (f === 'winter' ? Math.sign(x - (lft(y) + rgt(y)) / 2) * 70 : 0); return { x, y, vx: rnd(-90, 90) + v, vy: rnd(-190, -70) * m, r: rnd(2, f === 'winter' ? 7 : 3.2) * W / 640 * (mq.matches ? 1.5 : 1), t: 0, l: rnd(.45, .85), c: { winter: ['#fff', '#e3eaf4'], spring: ['#6b4d2e', '#bfe3f5'], summer: ['#dcc291', '#c9a868'] }[f]?.[Math.random() * 2 | 0] }; };
   function work(x, y, dt) {
     if (won) return;
     if (f === 'fall') {
@@ -91,12 +104,12 @@
     if (f === 'fall') { const b = floor(); let t = 0, d = 0; for (const l of leaves) { if (l.y0 > b) continue; t++; if (l.out) d++; } return d / t; }
     return pts.filter(p => p.d).length / pts.length;
   }
-  const off = l => l.x < lft(l.y) || l.x > rgt(l.y) || l.y < 0 || l.y > H;
+  const off = l => l.x < lft(l.y) || l.x > rgt(l.y) || l.y < S || l.y > H;
 
   function frame(now) {
     const dt = Math.min(.033, (now - prev) / 1000 || .016); prev = now; raf = 0;
     if (crew && !won) { // the crew sweeps it for you: a zigzag down the walk
-      crew.t += dt / 2.6; const y = 14 + (H - 14) * Math.min(1, crew.t), u = .5 - .5 * Math.cos(crew.t * Math.PI * 9); cur = [lft(y) + wide(y) * u, y]; near = true;
+      crew.t += dt / 2.6; const y = Y0 + (H - Y0) * Math.min(1, crew.t), u = .5 - .5 * Math.cos(crew.t * Math.PI * 11); cur = [lft(y) + wide(y) * u, y]; near = true;
       if (crew.t > 1.02) { crew.t = 1; finish(true); }
     }
     if (cur && near) { const v = last ? (cur[0] - last[0]) / Math.max(dt, .008) : 0; tilt += (Math.max(-1.6, Math.min(1.6, v / 700)) - tilt) * .16; if (on || crew) { work(cur[0], cur[1], dt); if (last && (last[0] !== cur[0] || last[1] !== cur[1])) used = now; } last = cur.slice(); } else tilt *= .9;
@@ -111,13 +124,13 @@
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
   function draw(now) {
     g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H);
-    if (f !== 'fall') { if (fade > 0) { g.globalAlpha = won ? fade : 1; const o = { winter: 6, spring: 0, summer: 2.5 }[f] * W / 640 * (mq.matches ? 1.4 : 1); if (o) g.drawImage(shade[0], 0, o, W, H); g.drawImage(cover[0], 0, 0, W, H); g.globalAlpha = 1; } }
+    if (f !== 'fall') { if (fade > 0) { g.globalAlpha = won ? fade : 1; const o = { winter: 11, spring: 0, summer: 2.5 }[f] * W / 640 * (mq.matches ? 1.4 : 1); if (o) g.drawImage(shade[0], 0, o, W, H); g.drawImage(cover[0], 0, 0, W, H); g.globalAlpha = 1; } }
     else for (const l of leaves) { if (won && !l.out) { if (!fade) continue; g.globalAlpha = fade; } drawLeaf(l); g.globalAlpha = 1; }
     for (const b of bits) { g.globalAlpha = Math.min(1, (b.l - b.t) * 4); g.fillStyle = b.c; g.beginPath(); g.arc(b.x, b.y, b.r, 0, 7); g.fill(); } g.globalAlpha = 1;
     if (won && !near) return;
     // where the tool is: under the pointer, or resting on the walk and rocking a little to invite a touch
-    let p = near && cur, idle = 0; if (!p) { if (won) return; const y = H * (f === 'spring' ? .1 : .3); idle = still || !seen ? 0 : Math.sin(now / 420); p = [lft(y) + wide(y) * (.46 + idle * .05), y]; }
-    const s = Math.min(W * (mq.matches ? .34 : .2), 210) / 200, busy = (on || crew) && !won && near;
+    let p = near && cur, idle = 0; if (!p) { if (won) return; const y = Y0 + (H - Y0) * (f === 'spring' ? .1 : .22); idle = still || !seen ? 0 : Math.sin(now / 420); p = [lft(y) + wide(y) * (.46 + idle * .05), y]; }
+    const s = f === 'winter' ? blade(p[1]) : Math.min(W * (mq.matches ? .34 : .2), 210) / 200, busy = (on || crew) && !won && near;
     const ang = (-30 + tilt * 14 + idle * 3) * Math.PI / 180;
     if (f === 'spring') { // nozzle sits down and to the right, the water lands where you point
       const nx = p[0] + 120 * s, ny = p[1] + 170 * s;
@@ -127,7 +140,7 @@
     }
     if (f === 'fall' && busy) for (let i = 0; i < 5; i++) { const R = reach(p[1]), a = rnd(-2.7, -.9); g.strokeStyle = 'rgba(255,255,255,.4)'; g.lineWidth = 2; g.beginPath(); g.moveTo(p[0] + Math.cos(a) * R * .35, p[1] + Math.sin(a) * R * .25); g.lineTo(p[0] + Math.cos(a) * R, p[1] + Math.sin(a) * R * .7); g.stroke(); }
     g.save(); g.translate(p[0], p[1]); g.rotate(ang); g.scale(s, s); const wob = f === 'fall' && busy ? rnd(-2, 2) : 0;
-    g.shadowColor = 'rgba(20,30,40,.35)'; g.shadowBlur = 14 * D; g.shadowOffsetX = 8 * D; g.shadowOffsetY = 12 * D; g.drawImage(toolImg, -100 + wob, f === 'fall' ? -20 : -56, 200, 440); g.restore();
+    g.shadowColor = 'rgba(20,30,40,.35)'; g.shadowBlur = 14 * D; g.shadowOffsetX = 8 * D; g.shadowOffsetY = 12 * D; g.drawImage(toolImg, -100 + wob, f === 'fall' ? -20 : -64, 200, 440); g.restore();
   }
 
   // the little panel: what to do, how far along, and the prize
@@ -150,13 +163,17 @@
     won = false; on = false; crew = null; fade = 1; bits = []; last = null; near = false; tilt = 0; box.classList.remove('won', 'on'); panel(); build();
   }
   function build() {
-    const p = mq.matches; geo = p ? { l: .313, r: .69, a: .232, b: .252 } : { l: .3453, r: .6531, a: .312, b: .317 };
-    W = box.clientWidth; H = box.clientHeight; D = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(W * D); cv.height = Math.round(H * D);
-    pts = []; const b = Math.min(H - 6, floor()); for (let y = 22; y < b; y += 11) for (let x = lft(y) + 5; x < rgt(y) - 4; x += 11) pts.push({ x, y, d: false });
+    const p = mq.matches; geo = p ? { l: .313, r: .69, a: .232, b: .252, E: .24, s: -.195 } : { l: .3453, r: .6531, a: .312, b: .317, E: .2, s: -.1586 };
+    W = cv.clientWidth; H = cv.clientHeight; S = (geo.E + geo.s) * W;
+    const q = document.querySelector('.door .push'); Y0 = Math.max(S + 8, q ? q.getBoundingClientRect().bottom - cv.getBoundingClientRect().top + 8 : 0); D = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(W * D); cv.height = Math.round(H * D);
+    pts = []; const b = Math.min(H - 6, floor()); for (let y = Y0; y < b; y += 11) for (let x = lft(y) + 5; x < rgt(y) - 4; x += 11) pts.push({ x, y, d: false });
     if (f === 'fall') { leaves = rake(); for (const l of leaves) l.y0 = l.y; } else paint();
     draw(0);
   }
-  function pics() { const s = mq.matches ? '-p' : '-d'; if (!mq.matches && !lw.src) lw.src = `img/house/lawn-${f}.webp`; const u = `img/house/walk-${f}${s}.webp`; if (!st.src.endsWith(u)) st.src = u; }
+  // one walkway from the steps to the footer (path-*), the same stones in every season; lawn-* is the yard around it
+  const V = '.webp?v=1';
+  function pics() { const s = mq.matches ? '-p' : '-d', put = (i, u) => { if (!i.src.endsWith(u)) i.src = u; }; put(lw, `img/house/lawn-${f}${mq.matches ? '-p' : ''}${V}`); put(st, `img/house/path-${f === 'winter' ? 'snow' : 'stone'}${s}${V}`); if (f === 'winter') put(snow, `img/house/snow${s}${V}`); }
+  snow.onload = () => { if (!on && !won && !crew) build(); };
 
   const at = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top - (e.pointerType === 'mouse' ? 0 : 34)]; };
   let from = null;
@@ -168,6 +185,6 @@
   grab.addEventListener('click', () => { if (!won) begin(); box.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); });
 
   pics(); reset(); toolImg.onload = () => draw(0);
-  let w0 = W; new ResizeObserver(() => { if (Math.abs(box.clientWidth - w0) < 2) return; w0 = box.clientWidth; pics(); if (won) { W = w0; H = box.clientHeight; cv.width = W * D; cv.height = H * D; if (f === 'fall') leaves = []; fade = 0; draw(0); } else reset(); }).observe(box);
+  let w0 = W; new ResizeObserver(() => { if (Math.abs(box.clientWidth - w0) < 2) return; w0 = box.clientWidth; pics(); if (won) { W = w0; H = cv.clientHeight; cv.width = W * D; cv.height = H * D; if (f === 'fall') leaves = []; fade = 0; draw(0); } else reset(); }).observe(box);
   new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen) kick(); }).observe(box);
 })();

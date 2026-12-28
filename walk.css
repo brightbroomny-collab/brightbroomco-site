@@ -3,10 +3,14 @@
 .grab b{display:block;font-size:17.5px}.grab svg{width:46px;height:52px;flex:none}
 .grab:hover{filter:brightness(1.05)}.grab:active{transform:translateY(3px)}.grab:focus-visible,.wk button:focus-visible,.wk a:focus-visible{outline:4px solid #2b7540;outline-offset:3px}
 .walk{position:relative;width:100%;margin:0 auto;aspect-ratio:2/1;scroll-margin:110px}
-@media(min-width:621px){.house:has(+.walk){margin-bottom:min(5.95%,38px)}}
+@media(min-width:621px){.walk{max-width:640px}.house:has(+.walk){margin-bottom:min(5.95%,38px)}}
 .walk>img{position:absolute;display:block;top:0;height:100%;max-width:none;pointer-events:none}
-.walk .lw{left:-235.99%;width:439.95%}.walk .st{left:0;width:100%}
-.walk canvas{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.walk .lw{left:-235.99%;width:439.95%}
+/* the path and the game reach up past the box to the front steps */
+.walk .st,.walk canvas{left:0;top:-40%;width:100%;height:140%}
+/* in winter the banks spread wider than the box */
+@media(min-width:621px){.home[data-f=winter] .walk .st{left:-22%;width:144%}}
+.walk canvas{position:absolute;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .walk.on canvas{touch-action:none;cursor:none}.walk.won canvas{pointer-events:none}
 .wk{position:absolute;z-index:2;left:-56%;top:7%;width:48%;box-sizing:border-box;padding:16px 18px;border-radius:16px;background:#fdfcf8;color:#16261a;box-shadow:0 8px 22px rgba(20,30,15,.3);font-size:15.5px;line-height:1.4}
 .wk p{margin:0}.wk .t{font:700 22px/1.15 Gelasio,Georgia,serif;color:#1f5a31;margin:0 0 6px}
@@ -17,5 +21,5 @@
 @media(max-width:1240px){.wk{left:50%;top:auto;bottom:12px;width:min(92%,460px);transform:translateX(-50%);padding:10px 14px}
 .wk:not(.w){display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:center}.wk:not(.w) .t{font-size:18px;margin:0}.wk:not(.w) .s{display:none}.wk:not(.w) .bar{grid-column:1/-1;order:3;margin:4px 0 2px;height:9px}
 .wk.w{bottom:auto;top:50%;transform:translate(-50%,-50%);padding:16px 18px;width:min(88%,380px);text-align:center}}
-@media(max-width:620px){.walk{aspect-ratio:10/9}.walk .lw{display:none}.grab{max-width:none;width:100%;box-sizing:border-box}}
+@media(max-width:620px){.walk{aspect-ratio:10/9}.walk .lw{left:0;width:100%}.walk .st,.walk canvas{top:-26.667%;height:126.667%}.grab{max-width:none;width:100%;box-sizing:border-box}}
 @media(prefers-reduced-motion:reduce){.grab,.wk .bar i{transition:none}}
