@@ -6,6 +6,9 @@ window.bbSave=async(subject,rows,hp)=>{if(hp)return false;const b=new URLSearchP
   try{await fetch('https://docs.google.com/forms/d/e/1FAIpQLScHAzLzJAgJ8pvqYi0BXkiDOoQ6n2XZ7q6qNgMK89RPvVC7ug/formResponse',{method:'POST',mode:'no-cors',body:b,signal:c.signal});return true}catch(_){return false}finally{clearTimeout(t)}};
 // true as soon as one of the sends works, false only when all fail
 window.bbAny=ps=>new Promise(d=>{let n=ps.length;ps.forEach(p=>p.catch(()=>false).then(r=>{if(r)d(true);else if(!--n)d(false)}))});
+// won the front walk game on the main page (walk.js): show the 5% on the quote form and send it with the request. Not on the friend page, which has its own offer
+if($('qf')&&window.BBREF===undefined){let w=null;try{w=localStorage.getItem('bb-walk')}catch(_){}
+  if(w||location.hash==='#walk'){window.BBWALK='5% off first clean (cleared the front walk'+(w?', '+w:'')+')';const p=document.createElement('p');p.className='full';p.style.cssText='margin:0;padding:12px 16px;border-radius:12px;background:#f5c842;color:#16261a;font-weight:600';p.textContent='You cleared our front walk! 5% off your first clean will be added to this request.';$('qf').prepend(p)}}
 // quote form: sends the request straight to our inbox; if that ever fails, the visitor gets the call number and an email link with everything filled in
 if($('qf')){const F=$('qf'),out=$('sent'),btn=F.querySelector('[type=submit]');
   F.addEventListener('submit',async e=>{
@@ -13,7 +16,7 @@ if($('qf')){const F=$('qf'),out=$('sent'),btn=F.querySelector('[type=submit]');
     const v=i=>$(i)?$(i).value.trim():'';
     if(!v('qphone')&&!v('qemail')){out.textContent='Please add a phone number or an email so we can get back to you.';$('qphone').focus();return}
     const subject='Website quote request: '+v('qname')+' - '+(v('qtown')||'town not given');
-    const rows={Name:v('qname'),Phone:v('qphone'),Email:v('qemail'),Town:v('qtown'),Service:v('qsvc'),'How often':v('qfreq'),Details:v('qmsg'),...(window.BBREF?{Referral:window.BBREF}:{}),'Sent from':'brightbroomco.com quote form'};
+    const rows={Name:v('qname'),Phone:v('qphone'),Email:v('qemail'),Town:v('qtown'),Service:v('qsvc'),'How often':v('qfreq'),Details:v('qmsg'),...(window.BBREF?{Referral:window.BBREF}:{}),...(window.BBWALK?{Offer:window.BBWALK}:{}),'Sent from':'brightbroomco.com quote form'};
     const mail='mailto:brightbroomny@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(Object.entries(rows).map(([k,x])=>k+': '+x).join('\n'));
     const label=btn.textContent;btn.disabled=true;btn.textContent='Sending...';out.textContent='';
     const c=new AbortController(),t=setTimeout(()=>c.abort(),60000);

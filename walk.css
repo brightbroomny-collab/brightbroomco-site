@@ -1,0 +1,21 @@
+/* the front walk game (owner, Dec 27 2026): clear the walk with the season's tool, get 5% off the first clean. walk.js runs it */
+.grab{display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:10px 18px 12px 12px;max-width:430px;border:1px solid #a87f14;border-radius:14px;background:linear-gradient(#ffd866,#f5c842);color:#16261a;font:600 16px/1.3 Lexend,system-ui,sans-serif;text-align:left;cursor:pointer;box-shadow:inset 0 1px 0 #fff3c4,inset 0 -5px 0 #b98f1c,0 7px 12px rgba(10,20,8,.28);transition:filter .15s,transform .1s}
+.grab b{display:block;font-size:17.5px}.grab svg{width:46px;height:52px;flex:none}
+.grab:hover{filter:brightness(1.05)}.grab:active{transform:translateY(3px)}.grab:focus-visible,.wk button:focus-visible,.wk a:focus-visible{outline:4px solid #2b7540;outline-offset:3px}
+.walk{position:relative;width:100%;margin:0 auto;aspect-ratio:2/1;scroll-margin:110px}
+@media(min-width:621px){.house:has(+.walk){margin-bottom:min(5.95%,38px)}}
+.walk>img{position:absolute;display:block;top:0;height:100%;max-width:none;pointer-events:none}
+.walk .lw{left:-235.99%;width:439.95%}.walk .st{left:0;width:100%}
+.walk canvas{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.walk.on canvas{touch-action:none;cursor:none}.walk.won canvas{pointer-events:none}
+.wk{position:absolute;z-index:2;left:-56%;top:7%;width:48%;box-sizing:border-box;padding:16px 18px;border-radius:16px;background:#fdfcf8;color:#16261a;box-shadow:0 8px 22px rgba(20,30,15,.3);font-size:15.5px;line-height:1.4}
+.wk p{margin:0}.wk .t{font:700 22px/1.15 Gelasio,Georgia,serif;color:#1f5a31;margin:0 0 6px}
+.wk .bar{height:12px;margin:12px 0;border-radius:8px;background:#dfe7dd;overflow:hidden}.wk .bar i{display:block;height:100%;width:0;border-radius:8px;background:#2b7540;transition:width .2s}
+.wk button{padding:6px 0;border:0;background:none;color:#2b7540;font:600 15px/1.3 Lexend,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.wk .btn{display:flex;align-items:center;justify-content:center;margin:12px 0 6px;background:#f5c842;border-color:#a87f14;color:#16261a}.wk .fine{font-size:13px;color:#566357;margin-top:6px}
+
+@media(max-width:1240px){.wk{left:50%;top:auto;bottom:12px;width:min(92%,460px);transform:translateX(-50%);padding:10px 14px}
+.wk:not(.w){display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:center}.wk:not(.w) .t{font-size:18px;margin:0}.wk:not(.w) .s{display:none}.wk:not(.w) .bar{grid-column:1/-1;order:3;margin:4px 0 2px;height:9px}
+.wk.w{bottom:auto;top:50%;transform:translate(-50%,-50%);padding:16px 18px;width:min(88%,380px);text-align:center}}
+@media(max-width:620px){.walk{aspect-ratio:10/9}.walk .lw{display:none}.grab{max-width:none;width:100%;box-sizing:border-box}}
+@media(prefers-reduced-motion:reduce){.grab,.wk .bar i{transition:none}}

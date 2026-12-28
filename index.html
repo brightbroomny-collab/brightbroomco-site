@@ -11,6 +11,7 @@
 <link rel="icon" href="img/logo.png">
 <link rel="preload" href="fonts/gelasio-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css?v=12">
+<link rel="stylesheet" href="walk.css?v=1">
 <script src="season.js?v=10"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HouseCleaning","@id":"https://www.brightbroomco.com/#business","name":"Bright Broom Cleaning","telephone":"+1-860-272-7632","email":"brightbroomny@gmail.com","url":"https://www.brightbroomco.com/","image":"https://www.brightbroomco.com/img/share-logo.jpg","logo":"https://www.brightbroomco.com/img/logo.png","priceRange":"From $145","sameAs":["https://www.instagram.com/brightbroomco/","https://www.facebook.com/profile.php?id=61579286814433"],"areaServed":[{"@type":"City","name":"Hartford, CT"},{"@type":"City","name":"West Hartford, CT"},{"@type":"City","name":"Wethersfield, CT"},{"@type":"City","name":"Windsor, CT"},{"@type":"City","name":"Manchester, CT"},{"@type":"City","name":"South Windsor, CT"},{"@type":"City","name":"East Hartford, CT"},{"@type":"City","name":"Glastonbury, CT"},{"@type":"City","name":"New Britain, CT"},{"@type":"City","name":"Newington, CT"},{"@type":"City","name":"Plainville, CT"},{"@type":"City","name":"Southington, CT"},{"@type":"City","name":"Berlin, CT"},{"@type":"City","name":"Avon, CT"},{"@type":"City","name":"Farmington, CT"},{"@type":"City","name":"Middletown, CT"},{"@type":"City","name":"East Hampton, CT"},{"@type":"City","name":"Cromwell, CT"},{"@type":"City","name":"Portland, CT"},{"@type":"AdministrativeArea","name":"Nassau County, NY"},{"@type":"AdministrativeArea","name":"Suffolk County, NY"}]}</script>
 </head>
@@ -29,6 +30,7 @@
       <h1>A brighter, cleaner home, <em>every visit.</em></h1>
       <p class="say">House cleaning and office cleaning in Greater Hartford, Connecticut and on Long Island. Same trusted crew, our own equipment, photos after every clean.</p>
       <p class="pick">Pick a window, or come right to the front door.</p>
+      <button class="grab" id="grab" type="button" hidden></button>
     </div>
     <div><div class="house"><img class="yard" id="yard" alt="" width="2400" height="1014"><img id="hs" alt="A cream house with green shutters, a white picket fence and a stone path to the front door. Photos of real Bright Broom jobs show in the windows." width="1280" height="1858" fetchpriority="high">
 <script>{const s=self.BB_SEASON||'summer',f={newyear:'winter',winter:'winter',valentine:'winter',christmas:'winter',stpatrick:'spring',easter:'spring',spring:'spring',summer:'summer',july4:'summer'}[s]||'fall',m=matchMedia('(max-width:620px)'),h=document.getElementById('hs'),y=document.getElementById('yard'),w=document.querySelector('.home');w.dataset.s=s;w.dataset.f=f;
@@ -49,5 +51,6 @@ const set=()=>{const p=m.matches;h.width=p?1000:1280;h.height=p?2849:1858;h.src=
   </div>
 </footer>
 <script src="site.js?v=13"></script>
+<script src="walk.js?v=1"></script>
 </body>
 </html>
