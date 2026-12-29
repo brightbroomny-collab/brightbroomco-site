@@ -24,9 +24,36 @@ if($('qf')){const F=$('qf'),out=$('sent'),btn=F.querySelector('[type=submit]');
         body:JSON.stringify({...rows,_subject:subject,_template:'table',_honey:v('qhoney'),...(v('qemail')?{_replyto:v('qemail')}:{})})}).then(async r=>r.ok&&String((await r.json()).success)==='true');
     const ok=await bbAny([bbSave(subject,rows,v('qhoney')),post]);
     btn.disabled=false;btn.textContent=label;
-    if(ok){F.reset();out.textContent='Thank you! We have your request and will get back to you within 24 hours. Need us sooner? Call (860) 272-7632.'}
+    if(ok){try{sessionStorage.setItem('bb-intake',JSON.stringify({name:v('qname'),phone:v('qphone'),email:v('qemail'),town:v('qtown'),service:v('qsvc'),freq:v('qfreq'),notes:v('qmsg'),ref:window.BBREF||'',offer:window.BBWALK||''}))}catch(_){}
+      F.reset();out.textContent='Thank you! We have your request and will get back to you within 24 hours. Want a shorter call? Answer a few more questions now.';const n=document.createElement('a');n.className='btn';n.href='intake.html';n.textContent='Answer now (3 minutes)';out.append(n)}
     else{out.textContent='That did not go through. Please call (860) 272-7632, or ';const l=document.createElement('a');l.href=mail;l.textContent='send it by email';out.append(l,'.')}
     out.scrollIntoView({block:'nearest'});
+  });}
+// intake page: the phone questions, answered on the website (owner, Dec 29 2026: until someone signs up, everything they do is on our website, never in an app)
+if($('nf')){const F=$('nf'),out=$('nsent'),btn=F.querySelector('[type=submit]'),q=s=>[...F.querySelectorAll(s)],val=n=>{const e=q('[name='+n+']');return e[0]&&/radio|checkbox/.test(e[0].type)?e.filter(x=>x.checked).map(x=>x.value).join(', '):e[0]?e[0].value.trim():''};
+  let P={};try{P=JSON.parse(sessionStorage.getItem('bb-intake')||'{}')}catch(_){}
+  const pick=(n,x)=>q('[name='+n+']').forEach(e=>{if(e.value===x)e.checked=true});
+  for(const n of['name','phone','email','town','notes'])if(P[n])q('[name='+n+']')[0].value=P[n];
+  const S={'Regular home cleaning':'Regular cleaning','Window washing':'Window cleaning','Carpet refresh':'Carpet refresh','House Watch (Connecticut only)':'House Watch (Connecticut only)','Deep or spring clean':'Deep clean'};if(S[P.service])pick('svc',S[P.service]);if(P.service==='Office cleaning')pick('kind','Office or business');
+  if(P.freq)pick('freq',P.freq==='Every two weeks'?'Every 2 weeks':P.freq);
+  const draw=()=>{const ny=val('state').startsWith('New York'),biz=val('kind')==='Office or business',keep=q('[name=day]:checked').map(x=>x.value),D=ny?['Tuesday','Wednesday','Friday']:['Monday','Tuesday','Wednesday','Thursday','Friday'];
+    $('days').innerHTML=D.concat('Flexible').map(d=>'<label class="chip"><input type="checkbox" name="day" value="'+d+'"'+(keep.includes(d)?' checked':'')+'><span>'+d+'</span></label>').join('');
+    $('dh').textContent=ny?'On Long Island we clean Tuesdays, Wednesdays and Fridays':'Pick any';
+    q('.biz').forEach(e=>e.classList.toggle('hide',!biz));q('.res').forEach(e=>e.classList.toggle('hide',biz));
+    q('.pet').forEach(e=>e.classList.toggle('hide',biz||val('pets')!=='Yes'));q('.refb').forEach(e=>e.classList.toggle('hide',!/Friend|cleaners/.test(val('heard'))))};
+  F.addEventListener('change',e=>{if(/^(state|kind|pets|heard)$/.test(e.target.name))draw()});draw();
+  F.addEventListener('submit',async e=>{e.preventDefault();q('.bad').forEach(x=>x.classList.remove('bad'));
+    const bad=!val('name')?'name':!val('phone')&&!val('email')?'phone':val('email')&&!/^\S+@\S+\.\S+$/.test(val('email'))?'email':!val('town')?'town':'';
+    if(bad){const x=q('[name='+bad+']')[0];x.closest('label').classList.add('bad');out.textContent={name:'Please add your name.',phone:'Please add a phone number or an email so we can reach you.',email:'That email looks off. Please check it.',town:'Please add your town.'}[bad];x.focus();return}
+    const L={name:'Name',phone:'Phone',email:'Email',contact:'Best way to reach',calltime:'Best time to call',other:'Also keep in the loop',kind:'Type of place',biz:'Business name',street:'Street address',town:'Town',zip:'ZIP',state:'State',beds:'Bedrooms',baths:'Bathrooms',size:'Size',parking:'Parking',svc:'Services',freq:'How often',day:'Days',time:'Time of day',start:'Start',home:'Someone home during cleans',before:'Had a cleaning service before',pets:'Pets',petinfo:'About the pets',avoid:'Products or scents to avoid',heard:'Heard about us',ref:'Referred by',notes:'Notes'},rows={};
+    for(const n in L){const el=q('[name='+n+']')[0];if(!el||el.closest('.hide'))continue;const x=val(n);if(x)rows[L[n]]=x}
+    if(P.ref)rows.Referral=P.ref;if(P.offer||window.BBWALK)rows.Offer=P.offer||window.BBWALK;rows['Sent from']='brightbroomco.com intake page';
+    const subject='Website intake: '+val('name')+' - '+val('town'),t0=btn.textContent;btn.disabled=true;btn.textContent='Sending...';out.textContent='';
+    const c=new AbortController(),t=setTimeout(()=>c.abort(),60000);
+    const post=fetch('https://formsubmit.co/ajax/591d232a47c715f1f269aafd0686a9db',{method:'POST',keepalive:true,signal:c.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...rows,_subject:subject,_template:'table',_honey:$('nhoney').value,...(val('email')?{_replyto:val('email')}:{})})}).then(async r=>r.ok&&String((await r.json()).success)==='true');
+    const ok=await bbAny([bbSave(subject,rows,$('nhoney').value),post]);clearTimeout(t);btn.disabled=false;btn.textContent=t0;
+    if(ok){try{sessionStorage.removeItem('bb-intake')}catch(_){}F.classList.add('hide');document.querySelector('#intake h1').classList.add('hide');document.querySelector('#intake .lead').classList.add('hide');$('ndone').classList.remove('hide');$('ndone').focus();scrollTo(0,0)}
+    else{out.textContent='That did not go through. Please call (860) 272-7632, or ';const l=document.createElement('a');l.href='mailto:brightbroomny@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(Object.entries(rows).map(([k,x])=>k+': '+x).join('\n'));l.textContent='send it by email';out.append(l,'.')}
   });}
 // come from another page with a service in mind
 if($('qsvc')&&location.hash==='#office')$('qsvc').value='Office cleaning';
