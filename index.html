@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#2b7540">
 <link rel="icon" href="img/logo.png">
 <link rel="preload" href="fonts/gelasio-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=16">
+<link rel="stylesheet" href="site.css?v=17">
 <link rel="stylesheet" href="walk.css?v=2">
 <script src="season.js?v=10"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HouseCleaning","@id":"https://www.brightbroomco.com/#business","name":"Bright Broom Cleaning","telephone":"+1-860-272-7632","email":"brightbroomny@gmail.com","url":"https://www.brightbroomco.com/","image":"https://www.brightbroomco.com/img/share-logo.jpg","logo":"https://www.brightbroomco.com/img/logo.png","priceRange":"From $145","sameAs":["https://www.instagram.com/brightbroomco/","https://www.facebook.com/profile.php?id=61579286814433"],"areaServed":[{"@type":"City","name":"Hartford, CT"},{"@type":"City","name":"West Hartford, CT"},{"@type":"City","name":"Wethersfield, CT"},{"@type":"City","name":"Windsor, CT"},{"@type":"City","name":"Manchester, CT"},{"@type":"City","name":"South Windsor, CT"},{"@type":"City","name":"East Hartford, CT"},{"@type":"City","name":"Glastonbury, CT"},{"@type":"City","name":"New Britain, CT"},{"@type":"City","name":"Newington, CT"},{"@type":"City","name":"Plainville, CT"},{"@type":"City","name":"Southington, CT"},{"@type":"City","name":"Berlin, CT"},{"@type":"City","name":"Avon, CT"},{"@type":"City","name":"Farmington, CT"},{"@type":"City","name":"Middletown, CT"},{"@type":"City","name":"East Hampton, CT"},{"@type":"City","name":"Cromwell, CT"},{"@type":"City","name":"Portland, CT"},{"@type":"AdministrativeArea","name":"Nassau County, NY"},{"@type":"AdministrativeArea","name":"Suffolk County, NY"}]}</script>
@@ -30,10 +30,10 @@
       <h1>A brighter, cleaner home, <em>every visit.</em></h1>
       <p class="say">House cleaning and office cleaning in Greater Hartford, Connecticut and on Long Island. Same trusted crew, our own equipment, photos after every clean.</p>
       <p class="pick">Pick a window, or come right to the front door.</p>
-      <div class="two" role="group" aria-label="What should we clean?"><a href="quote.html"><img class="sw" data-n="home" alt="" width="110" height="160"><b>My home</b><i>Get a home quote</i></a><a href="office-quote.html"><img class="sw" data-n="office" alt="" width="137" height="160"><b>My office</b><i>Get an office quote</i></a></div>
+      <div class="tabs" role="group" aria-label="Which building?"><button type="button" data-l="lot-h" aria-pressed="true">The house</button><button type="button" data-l="lot-o" aria-pressed="false">The office</button></div>
       <button class="grab" id="grab" type="button" hidden></button>
     </div>
-    <div><div class="house"><img class="yard" id="yard" alt="" width="2400" height="1014"><img id="hs" alt="A cream house with green shutters, a white picket fence and a stone path to the front door. Photos of real Bright Broom jobs show in the windows." width="1280" height="1858" fetchpriority="high">
+    <div class="street" id="street"><div class="row"><div class="lot" id="lot-h"><div class="house"><img class="yard" id="yard" alt="" width="2400" height="1014"><img id="hs" alt="A cream house with green shutters, a white picket fence and a stone path to the front door. Photos of real Bright Broom jobs show in the windows." width="1280" height="1858" fetchpriority="high">
 <script>{const s=self.BB_SEASON||'summer',f={newyear:'winter',winter:'winter',valentine:'winter',christmas:'winter',stpatrick:'spring',easter:'spring',spring:'spring',summer:'summer',july4:'summer'}[s]||'fall',m=matchMedia('(max-width:620px)'),h=document.getElementById('hs'),y=document.getElementById('yard'),w=document.querySelector('.home');w.dataset.s=s;w.dataset.f=f;
 const set=()=>{const p=m.matches;h.width=p?1000:1280;h.height=p?2849:1858;h.src='img/house/'+s+(p?'-p':'-d')+'.webp?v=3';if(!p&&!y.src)y.src='img/house/yard-'+f+'.webp'};set();m.addEventListener('change',set)}</script>
 <noscript><img src="img/house/summer-d.webp" alt=""></noscript>
@@ -41,10 +41,14 @@ const set=()=>{const p=m.matches;h.width=p?1000:1280;h.height=p?2849:1858;h.src=
 <a class="side" id="h-offices" href="offices.html"><span class="push">Office cleaning</span></a>
 <a class="side" id="h-areas" href="areas.html"><span class="push">Where we clean</span></a>
 <a class="door" id="h-quote" href="quote.html" aria-label="Get a free quote"><span class="push">Get a free quote</span></a>
-<a class="office" id="h-office" href="office-quote.html" aria-label="Office cleaning. Get an office quote"><img class="sw" data-n="office" data-b="1" alt="A three-story brick office building with green trim next to the house" width="820" height="956"><span class="push">Get an office quote</span></a>
-<script>{const w=(self.BB_SEASON&&document.querySelector('.home').dataset.f==='winter')?'winter':'green',big=matchMedia('(min-width:1340px)');const put=()=>document.querySelectorAll('.sw').forEach(i=>{if(!!i.dataset.b===big.matches&&!i.src)i.src='img/house/'+i.dataset.n+'-'+w+(i.dataset.b?'':'-s')+'.webp'});put();big.addEventListener('change',put)}</script>
 <a class="ysign" id="h-hire" href="apply.html" aria-label="We're hiring. Apply to join our team"><span class="yb"><b>We're hiring!</b><i>Apply here</i></span></a>
 </div></div>
+<!-- THE OFFICE BUILDING (owner, Dec 31 2026, 10:06 AM): the house stays as it is, and next to it a second building whose windows and door all open pages. -->
+<div class="lot" id="lot-o"><div class="ofw"><p class="oh"><b>The office building</b><span id="osay" role="status">Wipe a dusty window and the lights come on.</span></p><div class="office"><img id="os" alt="A brick office building with green trim, right next to the house. Each window opens a page." width="1160" height="2140"><span class="pn" aria-hidden="true"></span><span class="pn" aria-hidden="true"></span><span class="pn" aria-hidden="true"></span><span class="pn" aria-hidden="true"></span><span class="pn" aria-hidden="true"></span><span class="pn" aria-hidden="true"></span><a class="win" id="o-do" href="offices.html#clean"><span class="push">What we clean</span></a><a class="win" id="o-price" href="offices.html#price"><span class="shade"><b>10%</b><i>less than now</i></span><span class="push">Our prices</span></a><a class="win" id="o-how" href="offices.html#how"><span class="push">How it works</span></a><a class="win" id="o-types" href="offices.html#places"><span class="push">Who it is for</span></a><a class="win" id="o-crew" href="crew.html"><span class="push">Our crew</span></a><a class="win" id="o-rev" href="reviews.html"><span class="shade"><b>5.0</b><i aria-hidden="true">★★★★★</i></span><span class="push">Our reviews</span></a><a class="side" id="o-area" href="areas.html"><span class="push">Our area</span></a><a class="side" id="o-call" href="tel:+18602727632"><span class="push">Call us</span></a><a class="door" id="o-quote" href="office-quote.html" aria-label="Get an office quote"><span class="push">Get an office quote</span></a></div></div></div></div></div>
+<script>{const o=document.getElementById('os'),m=matchMedia('(max-width:620px)'),w=document.querySelector('.home').dataset.f==='winter'?'winter':'green',set=()=>{const p=m.matches;o.width=p?1000:1160;o.height=p?2737:2140;o.src='img/house/office-'+w+(p?'-p':'-d')+'.webp?v=3'};set();m.addEventListener('change',set);
+const S=document.getElementById('street'),T=[...document.querySelectorAll('.tabs button')],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;T.forEach(b=>b.addEventListener('click',()=>S.scrollTo({left:b.dataset.l==='lot-o'?S.scrollWidth:0,behavior:calm?'auto':'smooth'})));
+const one=matchMedia('(max-width:900px)'),fit=()=>{if(!one.matches){S.style.height='';return}const o=S.scrollLeft>(S.scrollWidth-S.clientWidth)/2;S.style.height=document.getElementById(o?'lot-o':'lot-h').offsetHeight+'px'};new ResizeObserver(fit).observe(document.getElementById('lot-h'));one.addEventListener('change',fit);
+S.addEventListener('scroll',fit,{passive:true});S.addEventListener('scroll',()=>{const o=S.scrollLeft>(S.scrollWidth-S.clientWidth)/2;T.forEach(b=>b.setAttribute('aria-pressed',(b.dataset.l==='lot-o')===o))},{passive:true})}</script>
   </div>
 </main>
 <footer class="band" style="padding-block:28px">
@@ -55,5 +59,6 @@ const set=()=>{const p=m.matches;h.width=p?1000:1280;h.height=p?2849:1858;h.src=
 </footer>
 <script src="site.js?v=16"></script>
 <script src="walk.js?v=2"></script>
+<script src="office.js?v=1"></script>
 </body>
 </html>
