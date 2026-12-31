@@ -56,8 +56,23 @@ if($('nf')){const F=$('nf'),out=$('nsent'),btn=F.querySelector('[type=submit]'),
     if(ok){try{sessionStorage.removeItem('bb-intake')}catch(_){}F.classList.add('hide');document.querySelector('#intake h1').classList.add('hide');document.querySelector('#intake .lead').classList.add('hide');$('ndone').classList.remove('hide');$('ndone').focus();scrollTo(0,0)}
     else{out.textContent='That did not go through. Please call (860) 272-7632, or ';const l=document.createElement('a');l.href='mailto:brightbroomny@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(Object.entries(rows).map(([k,x])=>k+': '+x).join('\n'));l.textContent='send it by email';out.append(l,'.')}
   });}
+// office form (owner, Dec 30 2026: offices get their own questions). The subject starts the same as a home request, so the hourly check still finds it
+if($('of')){const F=$('of'),out=$('osent'),btn=F.querySelector('[type=submit]'),q=s=>[...F.querySelectorAll(s)],val=n=>{const e=q('[name='+n+']');return e[0]&&/radio|checkbox/.test(e[0].type)?e.filter(x=>x.checked).map(x=>x.value).join(', '):e[0]?e[0].value.trim():''};
+  F.addEventListener('change',()=>q('.cur').forEach(e=>e.classList.toggle('hide',val('cur')!=='Yes')));
+  F.addEventListener('submit',async e=>{e.preventDefault();q('.bad').forEach(x=>x.classList.remove('bad'));
+    const bad=!val('biz')?'biz':!val('name')?'name':!val('phone')&&!val('email')?'phone':val('email')&&!/^\S+@\S+\.\S+$/.test(val('email'))?'email':!val('town')?'town':'';
+    if(bad){const x=q('[name='+bad+']')[0];x.closest('label').classList.add('bad');out.textContent={biz:'Please add your business name.',name:'Please add your name.',phone:'Please add a phone number or an email so we can reach you.',email:'That email looks off. Please check it.',town:'Please add your town.'}[bad];x.focus();return}
+    const L={biz:'Business name',name:'Name',role:'Role',phone:'Phone',email:'Email',decider:'Who decides',contact:'Best way to reach',kind:'Kind of business',street:'Street address',town:'Town',zip:'ZIP',state:'State',size:'Size',rr:'Restrooms',rooms:'Offices and meeting rooms',staff:'People working there',levels:'Floors or levels',kitchen:'Kitchen or break room',floors:'Floors are mostly',svc:'Needs',freq:'How often',time:'Time of day',supplies:'Paper, soap and bags',cur:'Has a cleaner now',pay:'Pays now each month',notice:'Agreement end or notice',better:'Would like done better',start:'Start',visit:'Good times to see the space',notes:'Notes'},rows={Service:'Office cleaning'};
+    for(const n in L){const el=q('[name='+n+']')[0];if(!el||el.closest('.hide'))continue;const x=val(n);if(x)rows[L[n]]=x}rows['Sent from']='brightbroomco.com office form';
+    const subject='Website quote request: '+val('name')+' - '+val('town'),t0=btn.textContent;btn.disabled=true;btn.textContent='Sending...';out.textContent='';
+    const c=new AbortController(),t=setTimeout(()=>c.abort(),60000);
+    const post=fetch('https://formsubmit.co/ajax/591d232a47c715f1f269aafd0686a9db',{method:'POST',keepalive:true,signal:c.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...rows,_subject:subject,_template:'table',_honey:$('ohoney').value,...(val('email')?{_replyto:val('email')}:{})})}).then(async r=>r.ok&&String((await r.json()).success)==='true');
+    const ok=await bbAny([bbSave(subject,rows,$('ohoney').value),post]);clearTimeout(t);btn.disabled=false;btn.textContent=t0;
+    if(ok){F.classList.add('hide');document.querySelectorAll('#intake h1,#intake .lead,#intake .swq').forEach(x=>x.classList.add('hide'));$('odone').classList.remove('hide');$('odone').focus();scrollTo(0,0)}
+    else{out.textContent='That did not go through. Please call (860) 272-7632, or ';const l=document.createElement('a');l.href='mailto:brightbroomny@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(Object.entries(rows).map(([k,x])=>k+': '+x).join('\n'));l.textContent='send it by email';out.append(l,'.')}
+  });}
 // come from another page with a service in mind
-if($('qsvc')&&location.hash==='#office')$('qsvc').value='Office cleaning';
+if($('qsvc')&&location.hash==='#office')location.replace('office-quote.html');
 (()=>{const g=document.getElementById('cg');if(!g)return;const S=[...g.querySelectorAll('.cg-s')],D=[...g.querySelectorAll('.cg-dots button')];let i=0,t=null;
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const show=n=>{i=(n+S.length)%S.length;S.forEach((s,k)=>{s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',k===i?'false':'true')});D.forEach((d,k)=>k===i?d.setAttribute('aria-current','true'):d.removeAttribute('aria-current'))};
