@@ -4,7 +4,7 @@
 (() => {
   const home = document.querySelector('.home'), house = document.querySelector('.house'), grab = document.getElementById('grab');
   if (!home || !house || !grab) return;
-  const f = home.dataset.f, still = matchMedia('(prefers-reduced-motion:reduce)').matches, mq = matchMedia('(max-width:620px)');
+  const f = home.dataset.f, still = matchMedia('(prefers-reduced-motion:reduce)').matches, mq = matchMedia('(max-width:620px)'), one = matchMedia('(max-width:900px)');
   const T = {
     winter: { tool: 'shovel', t: 'Grab the shovel', s: 'Clear our front walk and get 5% off your first clean.', w: 'Nice shoveling!', a: 'Shovel it again' },
     spring: { tool: 'hose', t: 'Grab the hose', s: 'Wash the mud off our front walk and get 5% off your first clean.', w: 'Squeaky clean!', a: 'Wash it again' },
@@ -99,11 +99,12 @@
     const a = last || [x, y], n = Math.max(1, Math.ceil(Math.hypot(x - a[0], y - a[1]) / (reach(y) * .35)));
     for (let i = 1; i <= n; i++) bite(a[0] + (x - a[0]) * i / n, a[1] + (y - a[1]) * i / n);
   }
-  const floor = () => box.querySelector('.wk') && getComputedStyle(hud).left !== 'auto' && innerWidth <= 1240 ? H - hud.offsetHeight - 26 : H; // the part the little panel covers doesn't count
+  const floor = () => box.querySelector('.wk') && getComputedStyle(hud).left !== 'auto' && innerWidth <= 1240 && !one.matches ? H - hud.offsetHeight - 26 : H; // the part the little panel covers doesn't count
   function progress() {
     if (f === 'fall') { const b = floor(); let t = 0, d = 0; for (const l of leaves) { if (l.y0 > b) continue; t++; if (l.out) d++; } return d / t; }
     return pts.filter(p => p.d).length / pts.length;
   }
+  const done = () => one.matches ? .88 : .93; // a thumb is less exact than a mouse
   const off = l => l.x < lft(l.y) || l.x > rgt(l.y) || l.y < S || l.y > H;
 
   function frame(now) {
@@ -116,7 +117,7 @@
     let live = false;
     for (const b of bits) { b.t += dt; b.vy += 520 * dt; b.x += b.vx * dt; b.y += b.vy * dt; } bits = bits.filter(b => b.t < b.l);
     if (f === 'fall') for (const l of leaves) { if (!l.vx && !l.vy && !l.z) continue; live = true; l.x += l.vx * dt; l.y += l.vy * dt; l.z = Math.max(0, l.z + l.vz * dt); l.vz -= 420 * dt; l.r += l.vr * dt; const dr = l.z > 1 ? .985 : .84; l.vx *= dr; l.vy *= dr; l.vr *= dr; if (l.z === 0) { l.vz = 0; if (Math.abs(l.vx) + Math.abs(l.vy) < 6) l.vx = l.vy = l.vr = 0; } l.out = off(l); }
-    if (!won && !crew && (on || f === 'fall')) { const p = progress(); hudBar(Math.min(1, p / .93)); if (p >= .93) finish(false); }
+    if (!won && !crew && (on || f === 'fall')) { const p = progress(); hudBar(Math.min(1, p / done())); if (p >= done()) finish(false); }
     if (fade > 0 && won) { fade = Math.max(0, fade - dt * 2.2); live = true; }
     draw(now); if (live || bits.length || near || crew && !won || (!on && !won && !still && seen)) kick();
   }
@@ -182,7 +183,16 @@
   cv.addEventListener('pointermove', e => { if (won || crew) return; if (e.pointerType === 'mouse' && !on) begin(); if (!near) last = null; near = true; cur = at(e); kick(); });
   const lift = e => { if (crew) return; if (e.type !== 'pointerup' || e.pointerType !== 'mouse') { near = false; last = null; kick(); } };
   cv.addEventListener('pointerleave', lift); cv.addEventListener('pointercancel', lift); cv.addEventListener('pointerup', lift);
-  grab.addEventListener('click', () => { if (!won) begin(); box.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); });
+  // phones and tablets: bring the whole walk into view, from the front steps down to the little panel under it (owner, Dec 31 2026)
+  const settle = () => {
+    if (!one.matches) return box.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+    const nav = document.querySelector('nav'), q = document.querySelector('.door .push'), n = nav ? nav.offsetHeight : 0, top = q.getBoundingClientRect().top - n - 8, end = (won ? box : hud).getBoundingClientRect().bottom + 10 - innerHeight;
+    // if it can't all fit, the quote button slides under the menu first: the walk starts right below it
+    scrollBy({ top: Math.max(Math.min(top, end), Math.min(end, top + q.offsetHeight + 4)), behavior: still ? 'auto' : 'smooth' });
+  };
+  grab.addEventListener('click', () => { if (!won) begin(); setTimeout(settle, one.matches ? 60 : 0); });
+  let first = true; // someone who starts right on the walk gets the same view once the finger lifts
+  for (const t of ['pointerup', 'pointercancel']) cv.addEventListener(t, e => { if (first && e.pointerType !== 'mouse' && !won && !crew) { first = false; settle(); } });
 
   pics(); reset(); toolImg.onload = () => draw(0);
   let w0 = W; new ResizeObserver(() => { if (Math.abs(box.clientWidth - w0) < 2) return; w0 = box.clientWidth; pics(); if (won) { W = w0; H = cv.clientHeight; cv.width = W * D; cv.height = H * D; if (f === 'fall') leaves = []; fade = 0; draw(0); } else reset(); }).observe(box);

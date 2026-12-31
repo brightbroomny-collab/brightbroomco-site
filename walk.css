@@ -22,4 +22,6 @@
 .wk:not(.w){display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:center}.wk:not(.w) .t{font-size:18px;margin:0}.wk:not(.w) .s{display:none}.wk:not(.w) .bar{grid-column:1/-1;order:3;margin:4px 0 2px;height:9px}
 .wk.w{bottom:auto;top:50%;transform:translate(-50%,-50%);padding:16px 18px;width:min(88%,380px);text-align:center}}
 @media(max-width:620px){.walk{aspect-ratio:10/9}.walk .lw{left:0;width:100%}.walk .st,.walk canvas{top:-26.667%;height:126.667%}.grab{max-width:none;width:100%;box-sizing:border-box}}
+/* phones and tablets: the little panel sits under the walk, not on it, so every bit of the walk shows and can be cleared (owner, Dec 31 2026) */
+@media(max-width:900px){.walk{margin-bottom:92px}.walk::after{content:"";position:absolute;z-index:-1;left:-50vw;right:-50vw;top:100%;height:92px;background:var(--ol) 50% 100%/cover}.wk:not(.w){bottom:auto;top:calc(100% + 12px)}}
 @media(prefers-reduced-motion:reduce){.grab,.wk .bar i{transition:none}}
