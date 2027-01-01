@@ -157,7 +157,7 @@
     for (const p of pts) if (!p.d && f !== 'fall' && bits.length < 220) bits.push(bit(p.x, p.y));
     if (!load('bb-walk')) save('bb-walk', new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }));
     hud.className = 'wk w'; hud.setAttribute('role', 'status');
-    hud.innerHTML = `<p class="t">${byCrew ? 'That\u2019s what we\u2019re here for!' : T.w}</p><p><b>You earned 5% off your first clean.</b> Calling instead? Just say \u201cfront walk.\u201d</p><a class="btn" href="quote.html#walk">Use my 5% off</a><button type="button">${T.a}</button><p class="fine">New customers, one per household, before tax. Can\u2019t be combined with other offers.</p>`;
+    hud.innerHTML = `<p class="t">${byCrew ? 'That\u2019s what we\u2019re here for!' : T.w}</p><p><b>You earned 5% off your first clean.</b> Calling instead? Just say \u201cfront walk.\u201d</p><a class="btn" href="quote.html#walk">Use my 5% off</a><button type="button">${T.a}</button><p class="fine">New customers, one per household. Can\u2019t be combined with other offers.</p>`;
     hud.querySelector('button').onclick = () => { reset(); on = true; box.classList.add('on'); kick(); }; kick();
   }
   function reset() {
